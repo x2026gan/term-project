@@ -38,7 +38,7 @@
 
   function showView() {
     const requested = (window.location.hash || "#home").slice(1);
-    const current = ["home", "workouts", "friends", "about"].indexOf(requested) !== -1 ? requested : "home";
+    const current = ["home", "workouts", "compare", "friends", "about"].indexOf(requested) !== -1 ? requested : "home";
     document.querySelectorAll("[data-view]").forEach(function (view) { view.hidden = view.id !== current; });
     document.querySelectorAll("nav a").forEach(function (link) {
       link.toggleAttribute("aria-current", link.getAttribute("href") === "#" + current);
@@ -90,8 +90,11 @@
       const button = document.createElement("button");
       button.className = "more-button";
       button.type = "button";
-      button.textContent = friend.active ? "Say hi" : "Message";
-      button.addEventListener("click", function () { showToast(friend.active ? "A wave was sent to " + friend.name.split(" ")[0] + "!" : "Messaging is coming in the full app."); });
+      button.textContent = friend.active ? "Say hi" : "Nudge";
+      button.setAttribute("aria-label", friend.active ? "Say hi to " + friend.name : "Prompt " + friend.name + " to work out");
+      button.addEventListener("click", function () {
+        showToast(friend.active ? "A wave was sent to " + friend.name.split(" ")[0] + "!" : "Workout prompt sent to " + friend.name.split(" ")[0] + ".");
+      });
       card.appendChild(button);
     }
     return card;
@@ -158,6 +161,59 @@
     document.getElementById("workout-streak").textContent = getWorkoutStreak();
   }
 
+  function renderComparison() {
+    const friendStats = FRIEND_WORKOUTS.map(function (entry) {
+      return Object.assign({}, entry, { friend: FRIENDS.find(function (friend) { return friend.id === entry.friendId; }) });
+    });
+    const yourMinutes = workouts.reduce(function (total, workout) { return total + workout.duration; }, 0);
+    const averageMinutes = friendStats.length ? Math.round(friendStats.reduce(function (total, entry) { return total + entry.minutes; }, 0) / friendStats.length) : 0;
+    const maxMinutes = Math.max(yourMinutes, ...friendStats.map(function (entry) { return entry.minutes; }), 1);
+    const bars = document.getElementById("compare-bars");
+    const entries = [{ name: "You", minutes: yourMinutes, color: "you" }].concat(friendStats.map(function (entry) {
+      return { name: entry.friend.name.split(" ")[0], minutes: entry.minutes, color: entry.friend.color };
+    }));
+    bars.replaceChildren.apply(bars, entries.map(function (entry) {
+      const row = document.createElement("div");
+      row.className = "compare-bar-row";
+      const label = document.createElement("span");
+      label.textContent = entry.name;
+      const track = document.createElement("span");
+      track.className = "compare-bar-track";
+      const fill = document.createElement("span");
+      fill.className = "compare-bar-fill " + entry.color;
+      fill.style.width = Math.round((entry.minutes / maxMinutes) * 100) + "%";
+      track.appendChild(fill);
+      const value = document.createElement("strong");
+      value.textContent = entry.minutes + "m";
+      row.append(label, track, value);
+      return row;
+    }));
+    document.getElementById("compare-your-workouts").textContent = workouts.length;
+    document.getElementById("compare-your-minutes").textContent = yourMinutes;
+    document.getElementById("compare-friend-average").textContent = averageMinutes;
+    document.getElementById("compare-note").textContent = yourMinutes >= averageMinutes ? "You’re ahead of your friends’ average this week." : "You’re close to your friends’ average. One more session could get you there.";
+
+    document.getElementById("compare-friends").replaceChildren.apply(document.getElementById("compare-friends"), friendStats.map(function (entry) {
+      const card = document.createElement("article");
+      card.className = "compare-friend card";
+      const friend = entry.friend;
+      const avatar = document.createElement("span");
+      avatar.className = "friend-avatar " + friend.color;
+      avatar.textContent = friend.initials;
+      const details = document.createElement("div");
+      details.className = "compare-friend-details";
+      const name = document.createElement("strong");
+      name.textContent = friend.name;
+      const summary = document.createElement("span");
+      summary.textContent = entry.workouts + " workouts · " + entry.minutes + " minutes";
+      const latest = document.createElement("small");
+      latest.textContent = entry.lastWorkout + " · " + entry.lastType;
+      details.append(name, summary, latest);
+      card.append(avatar, details);
+      return card;
+    }));
+  }
+
   function showToast(message) {
     toast.textContent = message;
     toast.classList.add("visible");
@@ -188,6 +244,7 @@
     event.target.reset();
     document.getElementById("workout-date").value = new Date().toISOString().slice(0, 10);
     renderWorkouts();
+    renderComparison();
     showToast("Workout saved to your training log.");
   });
   document.getElementById("add-friend-button").addEventListener("click", function () { showToast("Friend invites will be available in the full app."); });
@@ -200,5 +257,6 @@
   renderFriends();
   document.getElementById("workout-date").value = new Date().toISOString().slice(0, 10);
   renderWorkouts();
+  renderComparison();
   showView();
 })();

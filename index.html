@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111512">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>GymBro</title>
   <meta name="description" content="GymBro helps you find the right time to train and stay connected with your gym friends.">
   <link rel="stylesheet" href="styles.css">
@@ -13,6 +16,7 @@
     <nav aria-label="Main">
       <a href="#home">Dashboard</a>
       <a href="#workouts">Workouts</a>
+      <a href="#compare">Compare</a>
       <a href="#friends">Friends</a>
       <a href="#about">How it works</a>
     </nav>
@@ -28,10 +32,23 @@
           <p class="lead">Know the vibe before you arrive, then find your people on the floor.</p>
         </div>
         <div class="heading-side">
-          <img class="weights-visual" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="Dumbbells in a gym">
           <div class="live-pill"><span class="live-dot"></span> Live updates</div>
         </div>
       </div>
+
+      <section class="training-feature" aria-labelledby="training-feature-title">
+        <video class="training-video" autoplay muted loop playsinline controls
+          poster="https://images.unsplash.com/photo-1507529952-9f7d8d1c1c18?auto=format&amp;fit=crop&amp;w=1280&amp;q=85"
+          aria-label="Ocean waves rolling toward the shore">
+          <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Ocean_waves.webm" type="video/webm">
+          Your browser does not support video playback.
+        </video>
+        <div class="training-overlay">
+          <p class="eyebrow">Find your flow</p>
+          <h2 id="training-feature-title">A little movement goes a long way.</h2>
+          <p>Get inspired, then make today’s session your own.</p>
+        </div>
+      </section>
 
       <section class="dashboard-grid" aria-label="Gym dashboard">
         <article class="card occupancy-card">
@@ -100,6 +117,9 @@
           <h1>Keep showing up.</h1>
           <p class="lead">Track each session, see your momentum, and make progress you can feel.</p>
         </div>
+        <div class="heading-side">
+          <img class="weights-visual" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="Dumbbells in a gym">
+        </div>
       </div>
 
       <div class="workout-grid">
@@ -162,8 +182,46 @@
       </section>
     </section>
 
-    <section id="friends" data-view hidden>
+    <section id="compare" data-view hidden>
       <div class="page-heading compact">
+        <div>
+          <p class="eyebrow">Train together</p>
+          <h1>See how you stack up.</h1>
+          <p class="lead">Compare your training rhythm with friends and keep each other moving.</p>
+        </div>
+      </div>
+
+      <section class="compare-summary" aria-label="Workout comparison">
+        <article class="card compare-highlight">
+          <p class="card-kicker">This week</p>
+          <h2>You and your friends</h2>
+          <div class="compare-bars" id="compare-bars"></div>
+          <p class="muted">Minutes trained compared with your active gym friends.</p>
+        </article>
+        <article class="card compare-stats">
+          <p class="card-kicker">Your progress</p>
+          <div class="compare-stat-grid">
+            <div><strong id="compare-your-workouts">0</strong><span>workouts</span></div>
+            <div><strong id="compare-your-minutes">0</strong><span>minutes</span></div>
+            <div><strong id="compare-friend-average">0</strong><span>friend avg.</span></div>
+          </div>
+          <p class="compare-note" id="compare-note">Keep showing up and your numbers will follow.</p>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="card-kicker">Your circle</p>
+            <h2>Friend workout snapshots</h2>
+          </div>
+        </div>
+        <div class="compare-friends" id="compare-friends"></div>
+      </section>
+    </section>
+
+    <section id="friends" data-view hidden>
+      <div class="page-heading compact friends-hero">
         <div>
           <p class="eyebrow">Your community</p>
           <h1>Find your people.</h1>

@@ -24,3 +24,9 @@ const WORKOUTS = [
   { id: 1, name: "Upper body strength", type: "Strength", duration: 52, date: "2026-11-13" },
   { id: 2, name: "Morning run", type: "Cardio", duration: 34, date: "2026-11-11" }
 ];
+
+const FRIEND_WORKOUTS = [
+  { friendId: 1, workouts: 4, minutes: 188, lastWorkout: "Lower body strength", lastType: "Strength" },
+  { friendId: 2, workouts: 3, minutes: 142, lastWorkout: "Interval run", lastType: "Cardio" },
+  { friendId: 3, workouts: 5, minutes: 236, lastWorkout: "Mobility flow", lastType: "Mobility" }
+];
