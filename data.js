@@ -1,26 +1,26 @@
-// ============================================================
-// data.js — ALL the fake data for your prototype lives here.
-//
-// There is no database. Everything below is made up, and that is
-// on purpose: never put real people's names, emails, phone numbers
-// or addresses in this file.
-//
-// To change what appears on the Explore page, edit LISTINGS.
-// Each item is one card. Keep the same fields (id, name, category,
-// description) or ask Copilot to add new ones everywhere they're needed.
-// ============================================================
-
+// Fictional data for the GymBro student prototype. A real product would
+// replace this file with authenticated accounts and a live gym data service.
 const STARTUP = {
-  name: "YourStartup",
-  tagline: "One sentence that says what your startup does.",
-  pitch: "Who is your customer, what problem do they have, and why is your solution better than what they use today?"
+  name: "GymBro",
+  tagline: "Train on your terms.",
+  pitch: "A live gym pulse that helps you pick the right time to train and stay connected with your people."
 };
 
-const LISTINGS = [
-  { id: 1, name: "Sample listing A", category: "Category 1", description: "A short description of this item." },
-  { id: 2, name: "Sample listing B", category: "Category 2", description: "A short description of this item." },
-  { id: 3, name: "Sample listing C", category: "Category 1", description: "A short description of this item." },
-  { id: 4, name: "Sample listing D", category: "Category 3", description: "A short description of this item." },
-  { id: 5, name: "Sample listing E", category: "Category 2", description: "A short description of this item." },
-  { id: 6, name: "Sample listing F", category: "Category 3", description: "A short description of this item." }
+const GYMS = [
+  { id: "downtown", name: "GymBro Downtown", occupancy: 64, capacity: 180, label: "Comfortably busy", bestTime: "2:00–4:00 PM" },
+  { id: "northside", name: "GymBro Northside", occupancy: 38, capacity: 140, label: "Pretty quiet", bestTime: "5:30–7:00 AM" },
+  { id: "harbour", name: "GymBro Harbour", occupancy: 112, capacity: 160, label: "Getting busy", bestTime: "8:00–10:00 PM" }
+];
+
+const FRIENDS = [
+  { id: 1, name: "Alex Morgan", initials: "AM", color: "coral", status: "At the gym", detail: "Downtown · Strength floor", active: true },
+  { id: 2, name: "Taylor Reed", initials: "TR", color: "lavender", status: "At the gym", detail: "Downtown · Cardio", active: true },
+  { id: 3, name: "Sam Chen", initials: "SC", color: "mint", status: "At the gym", detail: "Downtown · Studio 2", active: true },
+  { id: 4, name: "Morgan Lee", initials: "ML", color: "peach", status: "Last seen yesterday", detail: "Downtown · 6:42 PM", active: false },
+  { id: 5, name: "Casey Patel", initials: "CP", color: "sky", status: "Last seen Tuesday", detail: "Northside · 7:15 AM", active: false }
+];
+
+const WORKOUTS = [
+  { id: 1, name: "Upper body strength", type: "Strength", duration: 52, date: "2026-11-13" },
+  { id: 2, name: "Morning run", type: "Cardio", duration: 34, date: "2026-11-11" }
 ];

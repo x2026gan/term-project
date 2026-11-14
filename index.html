@@ -3,91 +3,206 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YourStartup</title>
-  <meta name="description" content="A student startup prototype for BSAD 281.">
+  <title>GymBro</title>
+  <meta name="description" content="GymBro helps you find the right time to train and stay connected with your gym friends.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- =========================================================
-       HEADER: logo text + navigation.
-       Each link points to a "view" further down the page (#home, #explore, #about).
-       ========================================================= -->
   <header class="site-header">
-    <a class="brand" href="#home" id="brand-name">YourStartup</a>
+    <a class="brand" href="#home" id="brand-name"><span class="brand-mark">G</span>GymBro</a>
     <nav aria-label="Main">
-      <a href="#home">Home</a>
-      <a href="#explore">Explore</a>
-      <a href="#about">About</a>
+      <a href="#home">Dashboard</a>
+      <a href="#workouts">Workouts</a>
+      <a href="#friends">Friends</a>
+      <a href="#about">How it works</a>
     </nav>
+    <button class="avatar-button" id="profile-button" type="button" aria-label="Open profile">JD</button>
   </header>
 
   <main>
-
-    <!-- =======================================================
-         VIEW 1: HOME — what you do, for whom, and why it matters.
-         ======================================================= -->
     <section id="home" data-view>
-      <div class="hero">
-        <p class="eyebrow">Prototype</p>
-        <h1 id="tagline">One sentence that says what your startup does.</h1>
-        <p class="lead" id="pitch">
-          Who is your customer, what problem do they have, and why is your
-          solution better than what they use today?
-        </p>
-        <a class="button" href="#explore">See it in action</a>
-      </div>
-
-      <div class="steps">
-        <div class="card">
-          <h2>1. Step one</h2>
-          <p>Describe the first thing a customer does.</p>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Good afternoon, Jamie</p>
+          <h1>Train on your terms.</h1>
+          <p class="lead">Know the vibe before you arrive, then find your people on the floor.</p>
         </div>
-        <div class="card">
-          <h2>2. Step two</h2>
-          <p>Describe what happens next.</p>
-        </div>
-        <div class="card">
-          <h2>3. Step three</h2>
-          <p>Describe the result the customer gets.</p>
+        <div class="heading-side">
+          <img class="weights-visual" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="Dumbbells in a gym">
+          <div class="live-pill"><span class="live-dot"></span> Live updates</div>
         </div>
       </div>
+
+      <section class="dashboard-grid" aria-label="Gym dashboard">
+        <article class="card occupancy-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">Your gym right now</p>
+              <label class="select-wrap">
+                <span class="visually-hidden">Choose a gym</span>
+                <select id="gym-select"></select>
+              </label>
+            </div>
+            <span class="trend up">↗ 12% quieter</span>
+          </div>
+          <div class="occupancy-main">
+            <div class="occupancy-number"><strong id="occupancy-number">64</strong><span>/ 180</span></div>
+            <div class="occupancy-copy">
+              <strong id="occupancy-label">Comfortably busy</strong>
+              <span>Updated just now</span>
+            </div>
+          </div>
+          <div class="meter"><span id="occupancy-meter"></span></div>
+          <div class="meter-labels"><span>Quiet</span><span>Busy</span><span>Peak</span></div>
+          <div class="best-time"><span class="spark-icon">✦</span><span><strong>Best time today</strong><br><span id="best-time">2:00–4:00 PM</span> is usually quieter.</span></div>
+        </article>
+
+        <article class="card checkin-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">Your status</p>
+              <h2 id="checkin-title">Are you at the gym?</h2>
+            </div>
+            <span class="status-icon" id="status-icon">○</span>
+          </div>
+          <p id="checkin-copy">Let friends know you’re training. You can turn this off anytime.</p>
+          <button class="button full-width" id="checkin-button" type="button">I’m at the gym</button>
+          <p class="privacy-note">Only friends can see your status. Your exact location is never shared.</p>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <p class="card-kicker">Your circle</p>
+            <h2>Friends at the gym <span class="count-badge">3</span></h2>
+          </div>
+          <a class="text-link" href="#friends">See all friends →</a>
+        </div>
+        <div class="friends-row" id="friends-preview"></div>
+      </section>
+
+      <aside class="sponsor-card">
+        <div class="sponsor-art">MOVE<br><span>MORE</span></div>
+        <div class="sponsor-copy">
+          <span class="sponsor-label">Sponsored for your next session</span>
+          <h2>Build your warm-up playlist.</h2>
+          <p>Discover fresh training essentials picked for your routine.</p>
+        </div>
+        <button class="button light" type="button" id="sponsor-button">Explore picks <span>→</span></button>
+      </aside>
     </section>
 
-    <!-- =======================================================
-         VIEW 2: EXPLORE — a list built from the fake data in data.js.
-         ======================================================= -->
-    <section id="explore" data-view hidden>
-      <h1>Explore</h1>
-      <p class="muted">These examples are fake. They come from <code>data.js</code>.</p>
+    <section id="workouts" data-view hidden>
+      <div class="page-heading compact">
+        <div>
+          <p class="eyebrow">Your training log</p>
+          <h1>Keep showing up.</h1>
+          <p class="lead">Track each session, see your momentum, and make progress you can feel.</p>
+        </div>
+      </div>
 
-      <label class="search">
-        <span>Search</span>
-        <input type="search" id="search-box" placeholder="Type to filter…">
-      </label>
+      <div class="workout-grid">
+        <form class="card workout-form" id="workout-form">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">Log a session</p>
+              <h2>Add your workout</h2>
+            </div>
+            <span class="status-icon">✦</span>
+          </div>
+          <label class="form-field">
+            <span>Workout name</span>
+            <input id="workout-name" name="name" type="text" placeholder="e.g. Lower body strength" required maxlength="60">
+          </label>
+          <div class="form-row">
+            <label class="form-field">
+              <span>Type</span>
+              <select id="workout-type" name="type">
+                <option>Strength</option>
+                <option>Cardio</option>
+                <option>Mobility</option>
+                <option>Class</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Duration (min)</span>
+              <input id="workout-duration" name="duration" type="number" min="1" max="600" placeholder="45" required>
+            </label>
+          </div>
+          <label class="form-field">
+            <span>Date</span>
+            <input id="workout-date" name="date" type="date" required>
+          </label>
+          <button class="button full-width" type="submit">Save workout</button>
+        </form>
 
-      <p class="muted" id="saved-count"></p>
-      <div class="grid" id="listing-grid"></div>
-      <p class="empty" id="empty-message" hidden>Nothing matches your search.</p>
+        <article class="card workout-summary">
+          <p class="card-kicker">Your momentum</p>
+          <h2>Training at your pace.</h2>
+          <div class="workout-stats" aria-label="Workout summary">
+            <div><strong id="workout-count">0</strong><span>workouts</span></div>
+            <div><strong id="workout-minutes">0</strong><span>minutes</span></div>
+            <div><strong id="workout-streak">0</strong><span>day streak</span></div>
+          </div>
+          <p class="muted">Every session counts. Keep your log simple and stay consistent.</p>
+        </article>
+      </div>
+
+      <section class="section-block workout-history">
+        <div class="section-heading">
+          <div>
+            <p class="card-kicker">Recent activity</p>
+            <h2>Your workouts</h2>
+          </div>
+        </div>
+        <div class="workout-list" id="workout-list"></div>
+        <p class="empty" id="workout-empty" hidden>No workouts logged yet. Add your first session above.</p>
+      </section>
     </section>
 
-    <!-- =======================================================
-         VIEW 3: ABOUT — your team and your story.
-         ======================================================= -->
+    <section id="friends" data-view hidden>
+      <div class="page-heading compact">
+        <div>
+          <p class="eyebrow">Your community</p>
+          <h1>Find your people.</h1>
+          <p class="lead">Connect with friends and make the gym feel a little more social.</p>
+        </div>
+        <button class="button" id="add-friend-button" type="button">+ Add a friend</button>
+      </div>
+      <div class="friends-toolbar">
+        <label class="search">
+          <span class="visually-hidden">Search friends</span>
+          <input type="search" id="friend-search" placeholder="Search friends…">
+        </label>
+        <span class="muted" id="friend-count">3 friends active now</span>
+      </div>
+      <div class="friends-list" id="friends-list"></div>
+      <p class="empty" id="friend-empty" hidden>No friends match that search.</p>
+    </section>
+
     <section id="about" data-view hidden>
-      <h1>About us</h1>
-      <p>Tell the story of why your team started this company.</p>
-      <p>Use first names only, or no names at all — this site is public.</p>
+      <div class="about-layout">
+        <div>
+          <p class="eyebrow">The GymBro idea</p>
+          <h1>A better gym experience starts before you walk in.</h1>
+          <p class="lead">GymBro gives members a real-time feel for the gym, without making anyone feel watched.</p>
+        </div>
+        <div class="about-points">
+          <article class="card"><span class="feature-number">01</span><h2>Plan with confidence</h2><p>See a simple, live crowd estimate and choose a time that fits your energy.</p></article>
+          <article class="card"><span class="feature-number">02</span><h2>Stay connected</h2><p>Share a lightweight “at the gym” status with friends, not your exact location.</p></article>
+          <article class="card"><span class="feature-number">03</span><h2>Keep it sustainable</h2><p>Free for members, with clearly labeled wellness and training sponsors that fit the moment.</p></article>
+        </div>
+      </div>
     </section>
-
   </main>
 
-  <!-- Keep this footer. Your site must say it is a student project. -->
   <footer class="site-footer">
     <p>Student prototype for BSAD 281 at St. Francis Xavier University. Not a real company — all data is fictional.</p>
   </footer>
 
-  <!-- Scripts load in this order: data first, then the code that uses it. -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

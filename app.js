@@ -1,141 +1,204 @@
-// ============================================================
-// app.js — what your site DOES.
-// Plain JavaScript, no libraries, no installs.
-// It uses STARTUP and LISTINGS from data.js (loaded first).
-// ============================================================
-
 (function () {
   "use strict";
 
-  // ----------------------------------------------------------
-  // 1. Saving things in the browser (localStorage).
-  //    This only remembers things on THIS browser on THIS device.
-  //    Your teammates and your customers will NOT see it.
-  //    A real product would need a server and a database for that.
-  // ----------------------------------------------------------
   const storage = {
     get: function (key, fallback) {
       try {
-        const saved = localStorage.getItem(key);
-        return saved === null ? fallback : JSON.parse(saved);
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
       } catch (error) {
-        return fallback; // storage blocked or broken: just carry on
+        return fallback;
       }
     },
     set: function (key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (error) {
-        // storage blocked (e.g. private window): ignore
-      }
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* Prototype can still run without storage. */ }
     }
   };
 
-  let savedIds = storage.get("savedIds", []);
+  let isCheckedIn = storage.get("gymbro-checked-in", false);
+  const selectedGymId = storage.get("gymbro-gym", "downtown");
+  let workouts = storage.get("gymbro-workouts", WORKOUTS);
+  const gymSelect = document.getElementById("gym-select");
+  const toast = document.getElementById("toast");
 
-  // ----------------------------------------------------------
-  // 2. Put the startup's name and pitch on the page.
-  // ----------------------------------------------------------
   document.title = STARTUP.name;
-  document.getElementById("brand-name").textContent = STARTUP.name;
-  document.getElementById("tagline").textContent = STARTUP.tagline;
-  document.getElementById("pitch").textContent = STARTUP.pitch;
+  document.getElementById("brand-name").lastChild.textContent = STARTUP.name;
 
-  // ----------------------------------------------------------
-  // 3. Views: show one section at a time, based on the #link in the address bar.
-  // ----------------------------------------------------------
+  GYMS.forEach(function (gym) {
+    const option = document.createElement("option");
+    option.value = gym.id;
+    option.textContent = gym.name;
+    option.selected = gym.id === selectedGymId;
+    gymSelect.appendChild(option);
+  });
+
+  function currentGym() {
+    return GYMS.find(function (gym) { return gym.id === gymSelect.value; }) || GYMS[0];
+  }
+
   function showView() {
     const requested = (window.location.hash || "#home").slice(1);
-    const views = document.querySelectorAll("[data-view]");
-    const exists = Array.prototype.some.call(views, function (view) {
-      return view.id === requested;
-    });
-    const current = exists ? requested : "home";
-
-    views.forEach(function (view) {
-      view.hidden = view.id !== current;
-    });
-
+    const current = ["home", "workouts", "friends", "about"].indexOf(requested) !== -1 ? requested : "home";
+    document.querySelectorAll("[data-view]").forEach(function (view) { view.hidden = view.id !== current; });
     document.querySelectorAll("nav a").forEach(function (link) {
-      if (link.getAttribute("href") === "#" + current) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
+      link.toggleAttribute("aria-current", link.getAttribute("href") === "#" + current);
     });
-
     window.scrollTo(0, 0);
   }
 
-  window.addEventListener("hashchange", showView);
+  function renderGym() {
+    const gym = currentGym();
+    const percent = Math.round((gym.occupancy / gym.capacity) * 100);
+    document.getElementById("occupancy-number").textContent = gym.occupancy;
+    document.getElementById("occupancy-label").textContent = gym.label;
+    document.getElementById("best-time").textContent = gym.bestTime;
+    document.getElementById("occupancy-meter").style.width = percent + "%";
+    storage.set("gymbro-gym", gym.id);
+  }
 
-  // ----------------------------------------------------------
-  // 4. Explore page: build one card per listing.
-  //    We use textContent (not innerHTML) so text is always shown
-  //    as text — a basic security habit.
-  // ----------------------------------------------------------
-  const grid = document.getElementById("listing-grid");
-  const searchBox = document.getElementById("search-box");
-  const emptyMessage = document.getElementById("empty-message");
-  const savedCount = document.getElementById("saved-count");
+  function renderCheckin() {
+    const title = document.getElementById("checkin-title");
+    const copy = document.getElementById("checkin-copy");
+    const button = document.getElementById("checkin-button");
+    const icon = document.getElementById("status-icon");
+    title.textContent = isCheckedIn ? "You’re at the gym" : "Are you at the gym?";
+    copy.textContent = isCheckedIn ? "Your friends can see that you’re training right now." : "Let friends know you’re training. You can turn this off anytime.";
+    button.textContent = isCheckedIn ? "Check out" : "I’m at the gym";
+    button.classList.toggle("is-active", isCheckedIn);
+    icon.textContent = isCheckedIn ? "✓" : "○";
+    icon.classList.toggle("is-active", isCheckedIn);
+  }
 
-  function makeCard(item) {
+  function friendCard(friend, compact) {
     const card = document.createElement("article");
-    card.className = "card";
-
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = item.category;
-
-    const title = document.createElement("h2");
-    title.textContent = item.name;
-
-    const text = document.createElement("p");
-    text.textContent = item.description;
-
-    const isSaved = savedIds.indexOf(item.id) !== -1;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "button secondary";
-    button.textContent = isSaved ? "Saved ✓" : "Save";
-    button.setAttribute("aria-pressed", isSaved ? "true" : "false");
-    button.addEventListener("click", function () {
-      toggleSaved(item.id);
-    });
-
-    card.append(tag, title, text, button);
+    card.className = compact ? "friend-card compact-card" : "friend-card";
+    const avatar = document.createElement("span");
+    avatar.className = "friend-avatar " + friend.color;
+    avatar.textContent = friend.initials;
+    const content = document.createElement("div");
+    content.className = "friend-content";
+    const name = document.createElement("strong");
+    name.textContent = friend.name;
+    const status = document.createElement("span");
+    status.className = friend.active ? "friend-status active" : "friend-status";
+    status.textContent = friend.active ? "● " + friend.status : friend.status;
+    const detail = document.createElement("small");
+    detail.textContent = friend.detail;
+    content.append(name, status, detail);
+    card.append(avatar, content);
+    if (!compact) {
+      const button = document.createElement("button");
+      button.className = "more-button";
+      button.type = "button";
+      button.textContent = friend.active ? "Say hi" : "Message";
+      button.addEventListener("click", function () { showToast(friend.active ? "A wave was sent to " + friend.name.split(" ")[0] + "!" : "Messaging is coming in the full app."); });
+      card.appendChild(button);
+    }
     return card;
   }
 
-  function toggleSaved(id) {
-    if (savedIds.indexOf(id) === -1) {
-      savedIds.push(id);
-    } else {
-      savedIds = savedIds.filter(function (savedId) { return savedId !== id; });
+  function renderFriends() {
+    const preview = document.getElementById("friends-preview");
+    preview.replaceChildren.apply(preview, FRIENDS.filter(function (friend) { return friend.active; }).map(function (friend) { return friendCard(friend, true); }));
+    const query = document.getElementById("friend-search").value.trim().toLowerCase();
+    const matches = FRIENDS.filter(function (friend) { return friend.name.toLowerCase().indexOf(query) !== -1; });
+    const list = document.getElementById("friends-list");
+    list.replaceChildren.apply(list, matches.map(function (friend) { return friendCard(friend, false); }));
+    document.getElementById("friend-empty").hidden = matches.length > 0;
+    document.getElementById("friend-count").textContent = FRIENDS.filter(function (friend) { return friend.active; }).length + " friends active now";
+  }
+
+  function formatWorkoutDate(date) {
+    return new Date(date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function getWorkoutStreak() {
+    const dates = workouts.map(function (workout) { return workout.date; });
+    let streak = 0;
+    const date = new Date();
+    while (dates.indexOf(date.toISOString().slice(0, 10)) !== -1) {
+      streak += 1;
+      date.setDate(date.getDate() - 1);
     }
-    storage.set("savedIds", savedIds);
-    renderListings();
+    return streak;
   }
 
-  function renderListings() {
-    const query = searchBox.value.trim().toLowerCase();
-    const matches = LISTINGS.filter(function (item) {
-      const text = (item.name + " " + item.category + " " + item.description).toLowerCase();
-      return text.indexOf(query) !== -1;
+  function renderWorkouts() {
+    const list = document.getElementById("workout-list");
+    const sorted = workouts.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+    list.replaceChildren.apply(list, sorted.map(function (workout) {
+      const item = document.createElement("article");
+      item.className = "workout-item";
+      const details = document.createElement("div");
+      details.className = "workout-details";
+      const name = document.createElement("strong");
+      name.textContent = workout.name;
+      const meta = document.createElement("span");
+      meta.textContent = workout.type + " · " + formatWorkoutDate(workout.date);
+      details.append(name, meta);
+      const duration = document.createElement("span");
+      duration.className = "workout-duration";
+      duration.textContent = workout.duration + " min";
+      const remove = document.createElement("button");
+      remove.className = "remove-workout";
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Delete " + workout.name);
+      remove.textContent = "×";
+      remove.addEventListener("click", function () {
+        workouts = workouts.filter(function (entry) { return entry.id !== workout.id; });
+        storage.set("gymbro-workouts", workouts);
+        renderWorkouts();
+      });
+      item.append(details, duration, remove);
+      return item;
+    }));
+    document.getElementById("workout-empty").hidden = sorted.length > 0;
+    document.getElementById("workout-count").textContent = workouts.length;
+    document.getElementById("workout-minutes").textContent = workouts.reduce(function (total, workout) { return total + workout.duration; }, 0);
+    document.getElementById("workout-streak").textContent = getWorkoutStreak();
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("visible");
+    window.setTimeout(function () { toast.classList.remove("visible"); }, 2600);
+  }
+
+  document.getElementById("checkin-button").addEventListener("click", function () {
+    isCheckedIn = !isCheckedIn;
+    storage.set("gymbro-checked-in", isCheckedIn);
+    renderCheckin();
+    showToast(isCheckedIn ? "You’re checked in. Your friends can see you’re training." : "You’re checked out. Your status is now private.");
+  });
+  gymSelect.addEventListener("change", renderGym);
+  document.getElementById("friend-search").addEventListener("input", renderFriends);
+  document.getElementById("workout-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const name = document.getElementById("workout-name").value.trim();
+    const duration = Number(document.getElementById("workout-duration").value);
+    if (!name || !Number.isInteger(duration) || duration < 1) return;
+    workouts.push({
+      id: Date.now(),
+      name: name,
+      type: document.getElementById("workout-type").value,
+      duration: duration,
+      date: document.getElementById("workout-date").value
     });
+    storage.set("gymbro-workouts", workouts);
+    event.target.reset();
+    document.getElementById("workout-date").value = new Date().toISOString().slice(0, 10);
+    renderWorkouts();
+    showToast("Workout saved to your training log.");
+  });
+  document.getElementById("add-friend-button").addEventListener("click", function () { showToast("Friend invites will be available in the full app."); });
+  document.getElementById("profile-button").addEventListener("click", function () { showToast("Profile settings are coming soon."); });
+  document.getElementById("sponsor-button").addEventListener("click", function () { showToast("Sponsored recommendations will open here."); });
+  window.addEventListener("hashchange", showView);
 
-    grid.replaceChildren.apply(grid, matches.map(makeCard));
-    emptyMessage.hidden = matches.length > 0;
-    savedCount.textContent = savedIds.length === 0
-      ? "Tap Save on anything you like."
-      : "You've saved " + savedIds.length + " item(s) on this device.";
-  }
-
-  searchBox.addEventListener("input", renderListings);
-
-  // ----------------------------------------------------------
-  // 5. Start up.
-  // ----------------------------------------------------------
-  renderListings();
+  renderGym();
+  renderCheckin();
+  renderFriends();
+  document.getElementById("workout-date").value = new Date().toISOString().slice(0, 10);
+  renderWorkouts();
   showView();
 })();
