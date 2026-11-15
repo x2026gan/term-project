@@ -17,6 +17,7 @@
       <a href="#home">Dashboard</a>
       <a href="#workouts">Workouts</a>
       <a href="#compare">Compare</a>
+      <a href="#marketplace">Marketplace</a>
       <a href="#friends">Friends</a>
       <a href="#about">How it works</a>
     </nav>
@@ -180,6 +181,62 @@
         <div class="workout-list" id="workout-list"></div>
         <p class="empty" id="workout-empty" hidden>No workouts logged yet. Add your first session above.</p>
       </section>
+
+      <section class="section-block calorie-section" aria-labelledby="calorie-title">
+        <div class="section-heading">
+          <div>
+            <p class="card-kicker">Fuel your day</p>
+            <h2 id="calorie-title">Calorie intake</h2>
+          </div>
+          <span class="muted">Daily target: <strong class="calorie-target">2,000 kcal</strong></span>
+        </div>
+        <div class="calorie-grid">
+          <form class="card calorie-form" id="calorie-form">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Add an entry</p>
+                <h2>Log what you ate</h2>
+              </div>
+              <span class="status-icon">+</span>
+            </div>
+            <label class="form-field">
+              <span>Food or meal</span>
+              <input id="calorie-food" name="food" type="text" placeholder="e.g. Greek yogurt and berries" required maxlength="60">
+            </label>
+            <div class="form-row">
+              <label class="form-field">
+                <span>Calories (kcal)</span>
+                <input id="calorie-amount" name="calories" type="number" min="1" max="10000" placeholder="350" required>
+              </label>
+              <label class="form-field">
+                <span>Date</span>
+                <input id="calorie-date" name="date" type="date" required>
+              </label>
+            </div>
+            <button class="button full-width" type="submit">Save calorie entry</button>
+          </form>
+
+          <article class="card calorie-summary">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Today</p>
+                <h2><span id="calorie-total">0</span> kcal logged</h2>
+              </div>
+              <span class="calorie-remaining" id="calorie-remaining">2,000 left</span>
+            </div>
+            <div class="calorie-meter" role="progressbar" aria-label="Calories logged today" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0">
+              <span id="calorie-meter"></span>
+            </div>
+            <div class="meter-labels"><span>0 kcal</span><span>2,000 kcal goal</span></div>
+            <p class="muted calorie-note" id="calorie-note">Start with your first meal or snack.</p>
+          </article>
+        </div>
+        <div class="calorie-history">
+          <h3>Recent entries</h3>
+          <div class="calorie-list" id="calorie-list"></div>
+          <p class="empty" id="calorie-empty">No calorie entries yet. Add your first meal above.</p>
+        </div>
+      </section>
     </section>
 
     <section id="compare" data-view hidden>
@@ -218,6 +275,39 @@
         </div>
         <div class="compare-friends" id="compare-friends"></div>
       </section>
+    </section>
+
+    <section id="marketplace" data-view hidden>
+      <div class="page-heading compact marketplace-hero">
+        <div>
+          <p class="eyebrow">GymBro exchange</p>
+          <h1>Good gear, new routines.</h1>
+          <p class="lead">Buy and sell pre-loved equipment with people in your gym community.</p>
+        </div>
+        <button class="button" id="sell-equipment-button" type="button">+ Sell equipment</button>
+      </div>
+
+      <div class="marketplace-toolbar">
+        <label class="search">
+          <span class="visually-hidden">Search equipment</span>
+          <input type="search" id="marketplace-search" placeholder="Search equipment…">
+        </label>
+        <label class="marketplace-filter">
+          <span class="visually-hidden">Filter by category</span>
+          <select id="marketplace-category">
+            <option value="all">All equipment</option>
+            <option value="Strength">Strength</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Recovery">Recovery</option>
+          </select>
+        </label>
+        <span class="muted" id="marketplace-count">6 listings</span>
+      </div>
+
+      <div class="marketplace-list" id="marketplace-list"></div>
+      <p class="empty" id="marketplace-empty" hidden>No equipment matches that search.</p>
+      <p class="marketplace-note">Prototype marketplace: listings and purchases are simulated for this student demo.</p>
     </section>
 
     <section id="friends" data-view hidden>

@@ -12,6 +12,24 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 Copy this block for each session.
 
+### Session — 2026-11-15 — driver: Copilot
+
+- **Goal for this session:** Add a calorie intake tracker to the training log.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “add a section for users to track their calorie intake”
+- **What worked:** Added a local-only calorie entry form, daily target summary, progress meter, and removable recent entries.
+- **What broke, and how we fixed it:** Nothing encountered during implementation.
+- **Committed?** no — commit message:
+
+### Session — 2026-11-15 — driver: Copilot
+
+- **Goal for this session:** Add a used gym equipment marketplace page.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “add a marketplace style page where users can buy and sell used gym equipment”
+- **What worked:** Added fictional equipment listings with search, category filtering, responsive cards, and prototype-only buy/sell feedback.
+- **What broke, and how we fixed it:** Nothing encountered during implementation.
+- **Committed?** no — commit message:
+
 ### Session — [date] — driver: [first name]
 
 - **Goal for this session:**

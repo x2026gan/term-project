@@ -101,6 +101,26 @@ h2 { letter-spacing: -.025em; }
 .friends-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
 .search input { width: 320px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: inherit; }
 .muted, .empty { color: var(--muted); font-size: .82rem; }
+.marketplace-hero { margin-bottom: 30px; }
+.marketplace-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.marketplace-filter select { min-height: 44px; padding: 10px 34px 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--surface); font: inherit; font-size: .82rem; }
+.marketplace-toolbar .muted { margin-left: auto; }
+.marketplace-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.marketplace-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.marketplace-visual { display: grid; height: 130px; place-items: center; color: #fff; background: #294d43; font-size: 3.2rem; font-weight: 300; }
+.marketplace-visual.coral { color: #fff; background: linear-gradient(135deg, #a95749, #e7836d); }
+.marketplace-visual.lavender { color: #fff; background: linear-gradient(135deg, #6f5c99, #a893d5); }
+.marketplace-visual.mint { color: #fff; background: linear-gradient(135deg, #3e8066, #72b889); }
+.marketplace-visual.peach { color: #fff; background: linear-gradient(135deg, #a76e48, #e3a06f); }
+.marketplace-visual.sky { color: #fff; background: linear-gradient(135deg, #4d7890, #82b8d2); }
+.marketplace-content { display: grid; flex: 1; gap: 5px; padding: 18px 18px 12px; }
+.marketplace-content .card-kicker { margin: 0; color: var(--green); }
+.marketplace-content h2 { margin: 0; font-size: 1.05rem; }
+.marketplace-content p { margin: 0; color: var(--muted); font-size: .78rem; }
+.marketplace-seller { color: var(--muted); font-size: .7rem; }
+.marketplace-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px 18px; }
+.marketplace-price { color: var(--ink); font-size: 1.25rem; }
+.marketplace-note { margin: 22px 0 0; color: var(--muted); font-size: .75rem; text-align: center; }
 .friends-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .friends-list .friend-card { min-height: 88px; }
 .compare-summary { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
@@ -153,6 +173,26 @@ h2 { letter-spacing: -.025em; }
 .workout-duration { color: var(--green); font-size: .8rem; font-weight: 800; white-space: nowrap; }
 .remove-workout { width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 50%; color: var(--muted); background: transparent; font-size: 1.3rem; line-height: 1; cursor: pointer; }
 .remove-workout:hover { color: var(--coral); background: #2a1c19; }
+.calorie-section { margin-top: 52px; }
+.calorie-target { color: var(--ink); }
+.calorie-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+.calorie-form { display: grid; gap: 18px; }
+.calorie-summary { display: flex; flex-direction: column; justify-content: space-between; }
+.calorie-summary h2 { margin: 0; font-size: 1.35rem; }
+.calorie-remaining { color: var(--green); font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.calorie-meter { height: 12px; margin-top: 30px; overflow: hidden; border-radius: 99px; background: var(--mint); }
+.calorie-meter span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #72b889, #e8ad69); transition: width .3s ease; }
+.calorie-note { margin: 24px 0 0; }
+.calorie-history { margin-top: 28px; }
+.calorie-history h3 { margin: 0 0 12px; font-size: .95rem; }
+.calorie-list { display: grid; gap: 10px; }
+.calorie-item { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.calorie-details { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.calorie-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calorie-details span { color: var(--muted); font-size: .72rem; }
+.calorie-amount { color: var(--green); font-size: .8rem; font-weight: 800; white-space: nowrap; }
+.remove-calorie { width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 50%; color: var(--muted); background: transparent; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.remove-calorie:hover { color: var(--coral); background: #2a1c19; }
 .about-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
 .about-points { display: grid; gap: 14px; }
 .about-points .card { box-shadow: none; }
@@ -173,11 +213,11 @@ h2 { letter-spacing: -.025em; }
   .weights-visual { width: min(220px, 58vw); }
   .training-feature, .training-video { min-height: 250px; height: 250px; }
   .training-overlay { right: 22px; left: 22px; }
-  .dashboard-grid, .workout-grid, .about-layout, .compare-summary { grid-template-columns: 1fr; gap: 14px; } .friends-row, .friends-list, .compare-friends { grid-template-columns: 1fr; }
+  .dashboard-grid, .workout-grid, .calorie-grid, .about-layout, .compare-summary { grid-template-columns: 1fr; gap: 14px; } .friends-row, .friends-list, .compare-friends, .marketplace-list { grid-template-columns: 1fr; }
   .card { padding: 22px; }
   .friends-hero { min-height: 300px; padding: 24px 22px; }
   .section-block, .sponsor-card { margin-top: 34px; } .sponsor-card { align-items: start; flex-wrap: wrap; } .sponsor-card .button { margin-left: 0; }
-  .friends-toolbar { align-items: stretch; flex-direction: column; gap: 10px; } .search input { width: 100%; }
+  .friends-toolbar, .marketplace-toolbar { align-items: stretch; flex-direction: column; gap: 10px; } .search input { width: 100%; } .marketplace-filter select { width: 100%; } .marketplace-toolbar .muted { margin-left: 0; }
 }
 @media (max-width: 480px) {
   .site-header { flex-wrap: wrap; gap: 14px; }

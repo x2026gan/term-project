@@ -18,6 +18,7 @@
   let isCheckedIn = storage.get("gymbro-checked-in", false);
   const selectedGymId = storage.get("gymbro-gym", "downtown");
   let workouts = storage.get("gymbro-workouts", WORKOUTS);
+  let calorieEntries = storage.get("gymbro-calorie-entries", CALORIE_ENTRIES);
   const gymSelect = document.getElementById("gym-select");
   const toast = document.getElementById("toast");
 
@@ -38,12 +39,66 @@
 
   function showView() {
     const requested = (window.location.hash || "#home").slice(1);
-    const current = ["home", "workouts", "compare", "friends", "about"].indexOf(requested) !== -1 ? requested : "home";
+    const current = ["home", "workouts", "compare", "marketplace", "friends", "about"].indexOf(requested) !== -1 ? requested : "home";
     document.querySelectorAll("[data-view]").forEach(function (view) { view.hidden = view.id !== current; });
     document.querySelectorAll("nav a").forEach(function (link) {
       link.toggleAttribute("aria-current", link.getAttribute("href") === "#" + current);
     });
     window.scrollTo(0, 0);
+  }
+
+  function marketplaceCard(listing) {
+    const card = document.createElement("article");
+    card.className = "marketplace-card";
+    const visual = document.createElement("div");
+    visual.className = "marketplace-visual " + listing.color;
+    visual.textContent = listing.category === "Accessories" ? "◎" : listing.category === "Recovery" ? "◌" : listing.category === "Cardio" ? "↗" : "✦";
+    visual.setAttribute("aria-hidden", "true");
+
+    const content = document.createElement("div");
+    content.className = "marketplace-content";
+    const category = document.createElement("span");
+    category.className = "card-kicker";
+    category.textContent = listing.category;
+    const title = document.createElement("h2");
+    title.textContent = listing.title;
+    const details = document.createElement("p");
+    details.textContent = listing.condition + " · " + listing.location;
+    const seller = document.createElement("span");
+    seller.className = "marketplace-seller";
+    seller.textContent = "Listed by " + listing.seller;
+    content.append(category, title, details, seller);
+
+    const footer = document.createElement("div");
+    footer.className = "marketplace-card-footer";
+    const price = document.createElement("strong");
+    price.className = "marketplace-price";
+    price.textContent = "$" + listing.price;
+    const button = document.createElement("button");
+    button.className = "more-button";
+    button.type = "button";
+    button.textContent = "View listing";
+    button.addEventListener("click", function () {
+      showToast("Buying " + listing.title + " is simulated in this prototype.");
+    });
+    footer.append(price, button);
+    card.append(visual, content, footer);
+    return card;
+  }
+
+  function renderMarketplace() {
+    const query = document.getElementById("marketplace-search").value.trim().toLowerCase();
+    const category = document.getElementById("marketplace-category").value;
+    const matches = MARKETPLACE_LISTINGS.filter(function (listing) {
+      const searchable = (listing.title + " " + listing.category + " " + listing.condition + " " + listing.location).toLowerCase();
+      return (category === "all" || listing.category === category) && searchable.indexOf(query) !== -1;
+    });
+    document.getElementById("marketplace-list").replaceChildren.apply(
+      document.getElementById("marketplace-list"),
+      matches.map(marketplaceCard)
+    );
+    document.getElementById("marketplace-count").textContent = matches.length + (matches.length === 1 ? " listing" : " listings");
+    document.getElementById("marketplace-empty").hidden = matches.length > 0;
   }
 
   function renderGym() {
@@ -161,6 +216,57 @@
     document.getElementById("workout-streak").textContent = getWorkoutStreak();
   }
 
+  function renderCalories() {
+    const today = new Date().toISOString().slice(0, 10);
+    const todayTotal = calorieEntries.reduce(function (total, entry) {
+      return entry.date === today ? total + entry.calories : total;
+    }, 0);
+    const remaining = DAILY_CALORIE_GOAL - todayTotal;
+    const progress = Math.min((todayTotal / DAILY_CALORIE_GOAL) * 100, 100);
+    document.getElementById("calorie-total").textContent = todayTotal.toLocaleString();
+    document.getElementById("calorie-remaining").textContent = remaining >= 0
+      ? remaining.toLocaleString() + " left"
+      : Math.abs(remaining).toLocaleString() + " over goal";
+    const calorieMeter = document.getElementById("calorie-meter");
+    calorieMeter.style.width = progress + "%";
+    calorieMeter.parentElement.setAttribute("aria-valuenow", todayTotal);
+    document.getElementById("calorie-note").textContent = todayTotal === 0
+      ? "Start with your first meal or snack."
+      : remaining >= 0
+        ? "You’re on track with your daily target."
+        : "You’ve reached today’s target. Keep your routine feeling balanced.";
+
+    const list = document.getElementById("calorie-list");
+    const sorted = calorieEntries.slice().sort(function (a, b) { return b.date.localeCompare(a.date) || b.id - a.id; });
+    list.replaceChildren.apply(list, sorted.map(function (entry) {
+      const item = document.createElement("article");
+      item.className = "calorie-item";
+      const details = document.createElement("div");
+      details.className = "calorie-details";
+      const food = document.createElement("strong");
+      food.textContent = entry.food;
+      const date = document.createElement("span");
+      date.textContent = formatWorkoutDate(entry.date);
+      details.append(food, date);
+      const amount = document.createElement("span");
+      amount.className = "calorie-amount";
+      amount.textContent = entry.calories.toLocaleString() + " kcal";
+      const remove = document.createElement("button");
+      remove.className = "remove-calorie";
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Delete " + entry.food);
+      remove.textContent = "×";
+      remove.addEventListener("click", function () {
+        calorieEntries = calorieEntries.filter(function (savedEntry) { return savedEntry.id !== entry.id; });
+        storage.set("gymbro-calorie-entries", calorieEntries);
+        renderCalories();
+      });
+      item.append(details, amount, remove);
+      return item;
+    }));
+    document.getElementById("calorie-empty").hidden = sorted.length > 0;
+  }
+
   function renderComparison() {
     const friendStats = FRIEND_WORKOUTS.map(function (entry) {
       return Object.assign({}, entry, { friend: FRIENDS.find(function (friend) { return friend.id === entry.friendId; }) });
@@ -247,6 +353,24 @@
     renderComparison();
     showToast("Workout saved to your training log.");
   });
+  document.getElementById("calorie-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const food = document.getElementById("calorie-food").value.trim();
+    const calories = Number(document.getElementById("calorie-amount").value);
+    const date = document.getElementById("calorie-date").value;
+    if (!food || !Number.isInteger(calories) || calories < 1 || calories > 10000 || !date) return;
+    calorieEntries.push({ id: Date.now(), food: food, calories: calories, date: date });
+    storage.set("gymbro-calorie-entries", calorieEntries);
+    event.target.reset();
+    document.getElementById("calorie-date").value = new Date().toISOString().slice(0, 10);
+    renderCalories();
+    showToast("Calorie entry saved to your daily log.");
+  });
+  document.getElementById("marketplace-search").addEventListener("input", renderMarketplace);
+  document.getElementById("marketplace-category").addEventListener("change", renderMarketplace);
+  document.getElementById("sell-equipment-button").addEventListener("click", function () {
+    showToast("Selling equipment is simulated here. A real app would handle listings and messages.");
+  });
   document.getElementById("add-friend-button").addEventListener("click", function () { showToast("Friend invites will be available in the full app."); });
   document.getElementById("profile-button").addEventListener("click", function () { showToast("Profile settings are coming soon."); });
   document.getElementById("sponsor-button").addEventListener("click", function () { showToast("Sponsored recommendations will open here."); });
@@ -257,6 +381,9 @@
   renderFriends();
   document.getElementById("workout-date").value = new Date().toISOString().slice(0, 10);
   renderWorkouts();
+  document.getElementById("calorie-date").value = new Date().toISOString().slice(0, 10);
+  renderCalories();
+  renderMarketplace();
   renderComparison();
   showView();
 })();

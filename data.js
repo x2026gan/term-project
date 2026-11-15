@@ -25,6 +25,18 @@ const WORKOUTS = [
   { id: 2, name: "Morning run", type: "Cardio", duration: 34, date: "2026-11-11" }
 ];
 
+const CALORIE_ENTRIES = [];
+const DAILY_CALORIE_GOAL = 2000;
+
+const MARKETPLACE_LISTINGS = [
+  { id: 1, title: "Adjustable dumbbell set", category: "Strength", condition: "Like new", price: 85, seller: "Alex Morgan", location: "Downtown", color: "coral", initials: "AM" },
+  { id: 2, title: "Foldable exercise bike", category: "Cardio", condition: "Good", price: 120, seller: "Taylor Reed", location: "Northside", color: "lavender", initials: "TR" },
+  { id: 3, title: "Cork yoga mat", category: "Accessories", condition: "Gently used", price: 25, seller: "Sam Chen", location: "Downtown", color: "mint", initials: "SC" },
+  { id: 4, title: "Olympic barbell", category: "Strength", condition: "Good", price: 95, seller: "Morgan Lee", location: "Harbour", color: "peach", initials: "ML" },
+  { id: 5, title: "Foam roller bundle", category: "Recovery", condition: "Like new", price: 30, seller: "Casey Patel", location: "Northside", color: "sky", initials: "CP" },
+  { id: 6, title: "Resistance band kit", category: "Accessories", condition: "New", price: 18, seller: "Jamie Davis", location: "Downtown", color: "coral", initials: "JD" }
+];
+
 const FRIEND_WORKOUTS = [
   { friendId: 1, workouts: 4, minutes: 188, lastWorkout: "Lower body strength", lastType: "Strength" },
   { friendId: 2, workouts: 3, minutes: 142, lastWorkout: "Interval run", lastType: "Cardio" },
