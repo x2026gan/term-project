@@ -30,6 +30,15 @@ Copy this block for each session.
 - **What broke, and how we fixed it:** Nothing encountered during implementation.
 - **Committed?** no — commit message:
 
+### Session — 2026-11-16 — driver: Copilot
+
+- **Goal for this session:** Add a marketplace section for selling old gym clothing and footwear.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “add a section in the marketplace page for users to sell old gym clothing/footware”
+- **What worked:** Added a responsive clothing and footwear sell callout with prototype-only feedback.
+- **What broke, and how we fixed it:** Nothing encountered during implementation.
+- **Committed?** no — commit message:
+
 ### Session — [date] — driver: [first name]
 
 - **Goal for this session:**

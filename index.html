@@ -21,6 +21,17 @@
       <a href="#friends">Friends</a>
       <a href="#about">How it works</a>
     </nav>
+    <label class="mobile-nav">
+      <span class="mobile-nav-label">Explore GymBro</span>
+      <select id="mobile-nav-select" aria-label="Go to page">
+        <option value="home">Dashboard</option>
+        <option value="workouts">Workouts</option>
+        <option value="compare">Compare</option>
+        <option value="marketplace">Marketplace</option>
+        <option value="friends">Friends</option>
+        <option value="about">How it works</option>
+      </select>
+    </label>
     <button class="avatar-button" id="profile-button" type="button" aria-label="Open profile">JD</button>
   </header>
 
@@ -307,6 +318,15 @@
 
       <div class="marketplace-list" id="marketplace-list"></div>
       <p class="empty" id="marketplace-empty" hidden>No equipment matches that search.</p>
+      <section class="marketplace-clothing" aria-labelledby="marketplace-clothing-title">
+        <div class="clothing-art" aria-hidden="true">FIT<br><span>SWAP</span></div>
+        <div class="clothing-copy">
+          <span class="sponsor-label">Make room for your next session</span>
+          <h2 id="marketplace-clothing-title">Sell old gym clothing and footwear.</h2>
+          <p>Pass along clean, gently used shoes, tops, shorts, and more to someone in your gym community.</p>
+        </div>
+        <button class="button light" id="sell-clothing-button" type="button">+ Sell clothing</button>
+      </section>
       <p class="marketplace-note">Prototype marketplace: listings and purchases are simulated for this student demo.</p>
     </section>
 

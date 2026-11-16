@@ -23,6 +23,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 nav { display: flex; gap: 28px; margin-right: auto; }
 nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
 nav a[aria-current="page"] { color: var(--green); font-weight: 700; }
+.mobile-nav { display: none; }
 .avatar-button { width: 36px; height: 36px; border: 0; border-radius: 50%; color: var(--green-dark); background: #dcebe1; font: inherit; font-size: .72rem; font-weight: 800; cursor: pointer; }
 main { max-width: 1120px; min-height: calc(100vh - 146px); margin: 0 auto; padding: 58px 24px 80px; }
 h1, h2, p { margin-top: 0; }
@@ -120,6 +121,12 @@ h2 { letter-spacing: -.025em; }
 .marketplace-seller { color: var(--muted); font-size: .7rem; }
 .marketplace-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px 18px; }
 .marketplace-price { color: var(--ink); font-size: 1.25rem; }
+.marketplace-clothing { display: flex; align-items: center; gap: 22px; margin-top: 30px; padding: 16px 22px 16px 16px; border: 1px solid #47725e; border-radius: var(--radius); color: #fff; background: linear-gradient(110deg, #193329, #294d43); box-shadow: var(--shadow); }
+.clothing-art { display: grid; width: 90px; height: 74px; flex: 0 0 auto; place-content: center; border-radius: 12px; color: #dcefdc; background: #3a6856; font-size: .78rem; font-weight: 900; letter-spacing: .08em; line-height: 1.05; text-align: center; transform: rotate(-3deg); }
+.clothing-art span { color: #f4b77a; }
+.clothing-copy { flex: 1; }
+.clothing-copy h2 { margin: 3px 0 2px; font-size: 1.05rem; }
+.clothing-copy p { margin: 0; color: #c1d5ca; font-size: .78rem; }
 .marketplace-note { margin: 22px 0 0; color: var(--muted); font-size: .75rem; text-align: center; }
 .friends-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .friends-list .friend-card { min-height: 88px; }
@@ -206,7 +213,11 @@ h2 { letter-spacing: -.025em; }
 [hidden] { display: none !important; }
 @media (max-width: 760px) {
   .site-header { gap: 20px; padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left)); }
-  nav { gap: 15px; }
+  nav { display: none; }
+  .mobile-nav { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+  .mobile-nav-label { color: #a9d8b7; font-size: .62rem; font-weight: 800; letter-spacing: .1em; line-height: 1; text-transform: uppercase; }
+  .mobile-nav select { width: 100%; min-height: 46px; padding: 9px 34px 9px 12px; border: 2px solid #72b889; border-radius: 10px; color: var(--ink); background: linear-gradient(135deg, #245342, #193329); box-shadow: 0 0 0 3px rgba(114, 184, 137, .16), 0 5px 14px rgba(0, 0, 0, .28); font: inherit; font-size: .9rem; font-weight: 750; cursor: pointer; }
+  .mobile-nav select:hover { border-color: #a9d8b7; }
   main { padding: 38px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); }
   .page-heading, .page-heading.compact { align-items: start; flex-direction: column; margin-bottom: 30px; }
   .heading-side { align-items: center; justify-content: space-between; width: 100%; }
@@ -216,15 +227,13 @@ h2 { letter-spacing: -.025em; }
   .dashboard-grid, .workout-grid, .calorie-grid, .about-layout, .compare-summary { grid-template-columns: 1fr; gap: 14px; } .friends-row, .friends-list, .compare-friends, .marketplace-list { grid-template-columns: 1fr; }
   .card { padding: 22px; }
   .friends-hero { min-height: 300px; padding: 24px 22px; }
-  .section-block, .sponsor-card { margin-top: 34px; } .sponsor-card { align-items: start; flex-wrap: wrap; } .sponsor-card .button { margin-left: 0; }
+  .section-block, .sponsor-card, .marketplace-clothing { margin-top: 34px; } .sponsor-card, .marketplace-clothing { align-items: start; flex-wrap: wrap; } .sponsor-card .button, .marketplace-clothing .button { margin-left: 0; }
   .friends-toolbar, .marketplace-toolbar { align-items: stretch; flex-direction: column; gap: 10px; } .search input { width: 100%; } .marketplace-filter select { width: 100%; } .marketplace-toolbar .muted { margin-left: 0; }
 }
 @media (max-width: 480px) {
   .site-header { flex-wrap: wrap; gap: 14px; }
-  nav a { flex: 0 0 auto; min-height: 44px; padding: 10px 2px; font-size: .73rem; }
   .brand { margin-right: auto; }
-  nav { order: 3; width: calc(100% + 4px); justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
-  nav::-webkit-scrollbar { display: none; }
+  .mobile-nav { order: 3; width: 100%; }
   .avatar-button { display: none; }
   .form-row { grid-template-columns: 1fr; }
   .select-wrap select, .form-field input, .form-field select, .search input { min-height: 44px; font-size: 16px; }
@@ -232,6 +241,10 @@ h2 { letter-spacing: -.025em; }
   .occupancy-number strong { font-size: 3rem; }
   .sponsor-card { padding: 16px; }
   .sponsor-art { width: 76px; }
+  .marketplace-clothing { padding: 16px; }
+  .clothing-art { width: 76px; }
+  .clothing-copy { min-width: calc(100% - 98px); }
+  .marketplace-clothing .button { width: 100%; }
   .sponsor-copy { min-width: calc(100% - 98px); }
   .sponsor-card .button { width: 100%; }
   .toast { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; max-width: none; }

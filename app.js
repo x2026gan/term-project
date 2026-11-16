@@ -21,6 +21,7 @@
   let calorieEntries = storage.get("gymbro-calorie-entries", CALORIE_ENTRIES);
   const gymSelect = document.getElementById("gym-select");
   const toast = document.getElementById("toast");
+  const mobileNav = document.getElementById("mobile-nav-select");
 
   document.title = STARTUP.name;
   document.getElementById("brand-name").lastChild.textContent = STARTUP.name;
@@ -44,6 +45,7 @@
     document.querySelectorAll("nav a").forEach(function (link) {
       link.toggleAttribute("aria-current", link.getAttribute("href") === "#" + current);
     });
+    mobileNav.value = current;
     window.scrollTo(0, 0);
   }
 
@@ -371,9 +373,15 @@
   document.getElementById("sell-equipment-button").addEventListener("click", function () {
     showToast("Selling equipment is simulated here. A real app would handle listings and messages.");
   });
+  document.getElementById("sell-clothing-button").addEventListener("click", function () {
+    showToast("Selling clothing and footwear is simulated here. A real app would handle listings and messages.");
+  });
   document.getElementById("add-friend-button").addEventListener("click", function () { showToast("Friend invites will be available in the full app."); });
   document.getElementById("profile-button").addEventListener("click", function () { showToast("Profile settings are coming soon."); });
   document.getElementById("sponsor-button").addEventListener("click", function () { showToast("Sponsored recommendations will open here."); });
+  mobileNav.addEventListener("change", function () {
+    window.location.hash = mobileNav.value;
+  });
   window.addEventListener("hashchange", showView);
 
   renderGym();
