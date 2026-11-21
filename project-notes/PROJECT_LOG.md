@@ -60,15 +60,15 @@ Copy this block for each session.
 - **Committed?** yes / no — commit message: yes- Session Four
  Copy this block for each session.
 
-### Session ?  — [Nov ?] — driver: [Abi]
+### Session 5  — [Nov 21] — driver: [Abi]
 
-- **Goal for this session:** 
+- **Goal for this session:** Explain how it works
 - **Key prompts we gave Copilot** (paste the important ones): 
-  1.
-  2. 
-- **What worked:** 
-- **What broke, and how we fixed it:** 
-- **Committed?** yes / no — commit message:
+  1.explain on the how it works page that it knows how many people are at the gym by tracking when people scan their cards when they enter and leave the gym, it is not an estimate, its an exact amount. Also integrate this into the website 
+  2. add an image of a treadmill to the background of the how it works page
+- **What worked:** Making it explain + adding the image
+- **What broke, and how we fixed it:** nothing
+- **Committed?** yes / no — commit message:Yes- Session Five
   Copy this block for each session.
 
 ### Session ?  — [Nov ?] — driver: [Abi]
