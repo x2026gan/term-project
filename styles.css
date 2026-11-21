@@ -56,6 +56,7 @@ h2 { letter-spacing: -.025em; }
 .card-kicker { margin-bottom: 7px; color: var(--muted); font-size: .68rem; }
 .select-wrap select { max-width: 260px; border: 0; color: var(--ink); background: transparent; font: inherit; font-size: 1.1rem; font-weight: 750; cursor: pointer; }
 .trend { padding: 5px 9px; border-radius: 8px; background: #e9f6ec; color: #32805c; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.exact-count-badge { padding: 5px 9px; border: 1px solid #47725e; border-radius: 8px; color: #b7dfc2; background: var(--mint); font-size: .72rem; font-weight: 700; white-space: nowrap; }
 .occupancy-main { display: flex; align-items: baseline; gap: 14px; margin: 32px 0 17px; }
 .occupancy-number strong { font-size: 3.6rem; letter-spacing: -.09em; line-height: 1; }
 .occupancy-number span { color: var(--muted); font-size: 1.1rem; }
@@ -201,6 +202,7 @@ h2 { letter-spacing: -.025em; }
 .remove-calorie { width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 50%; color: var(--muted); background: transparent; font-size: 1.3rem; line-height: 1; cursor: pointer; }
 .remove-calorie:hover { color: var(--coral); background: #2a1c19; }
 .about-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
+#about { padding: 36px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(90deg, rgba(17, 21, 18, .96) 0%, rgba(17, 21, 18, .82) 52%, rgba(17, 21, 18, .35) 100%), url("assets/treadmill.webp") right center / cover no-repeat; box-shadow: var(--shadow); }
 .about-points { display: grid; gap: 14px; }
 .about-points .card { box-shadow: none; }
 .feature-number { color: #d68d4e; font-size: .75rem; font-weight: 800; }
@@ -219,6 +221,7 @@ h2 { letter-spacing: -.025em; }
   .mobile-nav select { width: 100%; min-height: 46px; padding: 9px 34px 9px 12px; border: 2px solid #72b889; border-radius: 10px; color: var(--ink); background: linear-gradient(135deg, #245342, #193329); box-shadow: 0 0 0 3px rgba(114, 184, 137, .16), 0 5px 14px rgba(0, 0, 0, .28); font: inherit; font-size: .9rem; font-weight: 750; cursor: pointer; }
   .mobile-nav select:hover { border-color: #a9d8b7; }
   main { padding: 38px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); }
+  #about { padding: 24px 20px; background-position: 62% center; }
   .page-heading, .page-heading.compact { align-items: start; flex-direction: column; margin-bottom: 30px; }
   .heading-side { align-items: center; justify-content: space-between; width: 100%; }
   .weights-visual { width: min(220px, 58vw); }

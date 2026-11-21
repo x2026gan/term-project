@@ -1,5 +1,5 @@
 // Fictional data for the GymBro student prototype. A real product would
-// replace this file with authenticated accounts and a live gym data service.
+// replace this file with authenticated accounts and live gym card-scan data.
 const STARTUP = {
   name: "GymBro",
   tagline: "Train on your terms.",

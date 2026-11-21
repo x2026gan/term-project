@@ -39,6 +39,24 @@ Copy this block for each session.
 - **What broke, and how we fixed it:** Nothing encountered during implementation.
 - **Committed?** no — commit message:
 
+### Session — 2026-11-21 — driver: Copilot
+
+- **Goal for this session:** Explain and display the exact gym occupancy method.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “explain on the how it works page that it knows how many people are at the gym by tracking when people scan their cards when they enter and leave the gym, it is not an estimate, its an exact amount. Also integrate this into the website”
+- **What worked:** Replaced the crowd-estimate wording with card-scan entry and exit tracking, and labeled the dashboard count as an exact card-scan count.
+- **What broke, and if/how we fixed it:** No code or browser issues encountered.
+- **Committed?** no — commit message:
+
+### Session — 2026-11-21 — driver: Copilot
+
+- **Goal for this session:** Add a treadmill image to the How it works page background.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “add an image of a treadmill to the background of the how it works page”
+- **What worked:** Added a local treadmill photograph as the right-side background of the How it works section with a dark readability overlay.
+- **What broke, and if/how we fixed it:** No code or browser issues encountered.
+- **Committed?** no — commit message:
+
 ### Session — [date] — driver: [first name]
 
 - **Goal for this session:**
