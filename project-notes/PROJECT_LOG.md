@@ -33,9 +33,6 @@ Copy this block for each session.
 - **What worked:** iphone compatibility 
 - **What broke, and how we fixed it:** Nothing broke but it gave me a really hard time getting a good video and I had to ask a million (or like 5) times and eventually ask it for the ocean instead
 - **Committed?** yes / no — commit message: yes, session two
-## Work sessions
-
-Copy this block for each session.
 
 ### Session 3  — [Nov 15] — driver: [Abi]
 
@@ -46,7 +43,6 @@ Copy this block for each session.
 - **What worked:** all of it
 - **What broke, and how we fixed it:** nothing
 - **Committed?** yes / no — commit message: Yes- Session Three
-Copy this block for each session.
 
 ### Session 4  — [Nov 16] — driver: [Abi]
 
@@ -58,7 +54,6 @@ Copy this block for each session.
 - **What worked:** all of it
 - **What broke, and how we fixed it:** nothing
 - **Committed?** yes / no — commit message: yes- Session Four
- Copy this block for each session.
 
 ### Session 5  — [Nov 21] — driver: [Abi]
 
@@ -69,19 +64,20 @@ Copy this block for each session.
 - **What worked:** Making it explain + adding the image
 - **What broke, and how we fixed it:** nothing
 - **Committed?** yes / no — commit message:Yes- Session Five
-  Copy this block for each session.
 
-### Session ?  — [Nov ?] — driver: [Abi]
+### Session 6  — [Nov 22] — driver: [Abi]
 
-- **Goal for this session:** 
+- **Goal for this session:** Make it better 
 - **Key prompts we gave Copilot** (paste the important ones): 
-  1.
-  2. 
-- **What worked:** 
-- **What broke, and how we fixed it:** 
-- **Committed?** yes / no — commit message:
-  Copy this block for each session.
-
+  1.On the workouts page, can you add quick buttons for common workout times like 15, 30, 45, and 60 minutes, show a clear message when a workout gets saved, and add a progress bar for my daily calories
+  2. Can you make the 'Say hi' and 'Nudge' buttons actually do something when clicked—like pop up a quick message box with a few gym messages I can pick from, and show that it was sent?
+  3. Pair the exact card-scan count with a session vibe indicator, for example, showing whether peak hours skew toward heavy strength, cardio/classes, or quiet solo sessions, plus a "Best time to go for low wait times" recommendation.
+  4. Can you highlight whichever page I'm currently on in the top menu bar so it stands out from the other links?
+  5. Can you make the '+ Add a Friend' button on the Friends page and the '+ Sell equipment', '+ Sell clothing', and 'View listing' buttons on the Marketplace open simple pop-up boxes so they feel interactive?
+- **What worked:** all of it
+- **What broke, and how we fixed it:** nothing
+- **Committed?** yes / no — commit message: yes- Session Six 
+  
 ### Session ?  — [Nov ?] — driver: [Abi]
 
 - **Goal for this session:** 
@@ -109,7 +105,7 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
 |Real Logins | So users can use it|probably not that hard |
-| | | |
+|Real Database |So it's accurate |Not that hard, data already exists |
 | | | |
 
 ## Reflection (fill in at the end)
