@@ -7,9 +7,9 @@ const STARTUP = {
 };
 
 const GYMS = [
-  { id: "downtown", name: "GymBro Downtown", occupancy: 64, capacity: 180, label: "Comfortably busy", bestTime: "2:00–4:00 PM" },
-  { id: "northside", name: "GymBro Northside", occupancy: 38, capacity: 140, label: "Pretty quiet", bestTime: "5:30–7:00 AM" },
-  { id: "harbour", name: "GymBro Harbour", occupancy: 112, capacity: 160, label: "Getting busy", bestTime: "8:00–10:00 PM" }
+  { id: "downtown", name: "GymBro Downtown", occupancy: 64, capacity: 180, label: "Comfortably busy", bestTime: "2:00–4:00 PM", currentVibe: "Balanced strength and cardio", peakVibe: "Heavy strength sessions", waitDetail: "Lower strength-floor wait" },
+  { id: "northside", name: "GymBro Northside", occupancy: 38, capacity: 140, label: "Pretty quiet", bestTime: "5:30–7:00 AM", currentVibe: "Quiet solo sessions", peakVibe: "Cardio and classes", waitDetail: "Short waits across all areas" },
+  { id: "harbour", name: "GymBro Harbour", occupancy: 112, capacity: 160, label: "Getting busy", bestTime: "8:00–10:00 PM", currentVibe: "Cardio and class energy", peakVibe: "Cardio and classes", waitDetail: "Best cardio and studio access" }
 ];
 
 const FRIENDS = [
@@ -19,6 +19,19 @@ const FRIENDS = [
   { id: 4, name: "Morgan Lee", initials: "ML", color: "peach", status: "Last seen yesterday", detail: "Downtown · 6:42 PM", active: false },
   { id: 5, name: "Casey Patel", initials: "CP", color: "sky", status: "Last seen Tuesday", detail: "Northside · 7:15 AM", active: false }
 ];
+
+const DIRECT_MESSAGES = {
+  1: [
+    { from: "friend", text: "I’m on the strength floor. Want to meet by the benches?", time: "2:18 PM" },
+    { from: "you", text: "Sounds good — I’ll be there in ten.", time: "2:20 PM" }
+  ],
+  2: [
+    { from: "friend", text: "The class starts in twenty minutes.", time: "Yesterday" }
+  ],
+  3: [
+    { from: "friend", text: "Mobility flow was great today.", time: "Yesterday" }
+  ]
+};
 
 const WORKOUTS = [
   { id: 1, name: "Upper body strength", type: "Strength", duration: 52, date: "2026-11-13" },

@@ -19,6 +19,8 @@
   const selectedGymId = storage.get("gymbro-gym", "downtown");
   let workouts = storage.get("gymbro-workouts", WORKOUTS);
   let calorieEntries = storage.get("gymbro-calorie-entries", CALORIE_ENTRIES);
+  let directMessages = storage.get("gymbro-direct-messages", DIRECT_MESSAGES);
+  let activeConversationId = 1;
   const gymSelect = document.getElementById("gym-select");
   const toast = document.getElementById("toast");
   const mobileNav = document.getElementById("mobile-nav-select");
@@ -43,7 +45,11 @@
     const current = ["home", "workouts", "compare", "marketplace", "friends", "about"].indexOf(requested) !== -1 ? requested : "home";
     document.querySelectorAll("[data-view]").forEach(function (view) { view.hidden = view.id !== current; });
     document.querySelectorAll("nav a").forEach(function (link) {
-      link.toggleAttribute("aria-current", link.getAttribute("href") === "#" + current);
+      if (link.getAttribute("href") === "#" + current) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
     mobileNav.value = current;
     window.scrollTo(0, 0);
@@ -81,7 +87,17 @@
     button.type = "button";
     button.textContent = "View listing";
     button.addEventListener("click", function () {
-      showToast("Buying " + listing.title + " is simulated in this prototype.");
+      openActionDialog({
+        kicker: "Marketplace listing",
+        title: listing.title,
+        confirmText: "I'm interested",
+        details: [
+          listing.category + " · " + listing.condition,
+          "$" + listing.price + " · " + listing.location,
+          "Listed by " + listing.seller
+        ],
+        successMessage: "Interest noted for " + listing.title + ". This is a local prototype."
+      });
     });
     footer.append(price, button);
     card.append(visual, content, footer);
@@ -109,6 +125,9 @@
     document.getElementById("occupancy-number").textContent = gym.occupancy;
     document.getElementById("occupancy-label").textContent = gym.label;
     document.getElementById("best-time").textContent = gym.bestTime;
+    document.getElementById("current-vibe").textContent = gym.currentVibe;
+    document.getElementById("peak-vibe").textContent = gym.peakVibe;
+    document.getElementById("wait-detail").textContent = gym.waitDetail;
     document.getElementById("occupancy-meter").style.width = percent + "%";
     storage.set("gymbro-gym", gym.id);
   }
@@ -144,15 +163,28 @@
     content.append(name, status, detail);
     card.append(avatar, content);
     if (!compact) {
+      const actions = document.createElement("div");
+      actions.className = "friend-actions";
+      const messageButton = document.createElement("button");
+      messageButton.className = "more-button";
+      messageButton.type = "button";
+      messageButton.textContent = "Message";
+      messageButton.setAttribute("aria-label", "Message " + friend.name);
+      messageButton.addEventListener("click", function () {
+        activeConversationId = friend.id;
+        renderDirectMessages();
+        document.getElementById("direct-messages-title").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
       const button = document.createElement("button");
       button.className = "more-button";
       button.type = "button";
       button.textContent = friend.active ? "Say hi" : "Nudge";
       button.setAttribute("aria-label", friend.active ? "Say hi to " + friend.name : "Prompt " + friend.name + " to work out");
       button.addEventListener("click", function () {
-        showToast(friend.active ? "A wave was sent to " + friend.name.split(" ")[0] + "!" : "Workout prompt sent to " + friend.name.split(" ")[0] + ".");
+        openMessageDialog(friend, button);
       });
-      card.appendChild(button);
+      actions.append(messageButton, button);
+      card.appendChild(actions);
     }
     return card;
   }
@@ -166,6 +198,67 @@
     list.replaceChildren.apply(list, matches.map(function (friend) { return friendCard(friend, false); }));
     document.getElementById("friend-empty").hidden = matches.length > 0;
     document.getElementById("friend-count").textContent = FRIENDS.filter(function (friend) { return friend.active; }).length + " friends active now";
+  }
+
+  function renderDirectMessages() {
+    const friend = FRIENDS.find(function (entry) { return entry.id === activeConversationId; }) || FRIENDS[0];
+    activeConversationId = friend.id;
+    const conversationList = document.getElementById("conversation-list");
+    conversationList.replaceChildren();
+
+    FRIENDS.forEach(function (entry) {
+      const messages = directMessages[entry.id] || [];
+      const latest = messages.length ? messages[messages.length - 1].text : "Start a conversation";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "conversation-button" + (entry.id === activeConversationId ? " is-active" : "");
+      const avatar = document.createElement("span");
+      avatar.className = "friend-avatar " + entry.color;
+      avatar.textContent = entry.initials;
+      const copy = document.createElement("span");
+      const name = document.createElement("strong");
+      name.textContent = entry.name;
+      const preview = document.createElement("span");
+      preview.textContent = latest;
+      copy.append(name, preview);
+      button.append(avatar, copy);
+      button.addEventListener("click", function () {
+        activeConversationId = entry.id;
+        renderDirectMessages();
+      });
+      conversationList.appendChild(button);
+    });
+
+    const header = document.getElementById("conversation-header");
+    header.replaceChildren();
+    const headerCopy = document.createElement("div");
+    const headerName = document.createElement("strong");
+    headerName.textContent = friend.name;
+    const headerStatus = document.createElement("span");
+    headerStatus.textContent = friend.active ? "● Active at the gym" : friend.status;
+    headerCopy.append(headerName, headerStatus);
+    header.appendChild(headerCopy);
+
+    const thread = document.getElementById("message-thread");
+    thread.replaceChildren();
+    const messages = directMessages[activeConversationId] || [];
+    if (!messages.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "No messages yet. Say hello.";
+      thread.appendChild(empty);
+    } else {
+      messages.forEach(function (message) {
+        const bubble = document.createElement("div");
+        bubble.className = "chat-message" + (message.from === "you" ? " you" : "");
+        bubble.textContent = message.text;
+        const time = document.createElement("span");
+        time.textContent = message.time;
+        bubble.appendChild(time);
+        thread.appendChild(bubble);
+      });
+    }
+    thread.scrollTop = thread.scrollHeight;
   }
 
   function formatWorkoutDate(date) {
@@ -232,6 +325,8 @@
     const calorieMeter = document.getElementById("calorie-meter");
     calorieMeter.style.width = progress + "%";
     calorieMeter.parentElement.setAttribute("aria-valuenow", todayTotal);
+    calorieMeter.parentElement.setAttribute("aria-valuetext", todayTotal.toLocaleString() + " of " + DAILY_CALORIE_GOAL.toLocaleString() + " calories");
+    document.getElementById("calorie-progress-label").textContent = todayTotal.toLocaleString() + " of " + DAILY_CALORIE_GOAL.toLocaleString() + " kcal";
     document.getElementById("calorie-note").textContent = todayTotal === 0
       ? "Start with your first meal or snack."
       : remaining >= 0
@@ -328,6 +423,168 @@
     window.setTimeout(function () { toast.classList.remove("visible"); }, 2600);
   }
 
+  const actionDialog = document.getElementById("action-dialog");
+  const actionDialogContent = document.getElementById("action-dialog-content");
+  let actionSuccessMessage = "";
+
+  function openActionDialog(config) {
+    actionSuccessMessage = config.successMessage;
+    document.getElementById("action-dialog-kicker").textContent = config.kicker;
+    document.getElementById("action-dialog-title").textContent = config.title;
+    document.getElementById("action-dialog-confirm").textContent = config.confirmText;
+    actionDialogContent.replaceChildren();
+
+    if (config.details) {
+      config.details.forEach(function (detail) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = detail;
+        actionDialogContent.appendChild(paragraph);
+      });
+    }
+
+    if (config.fields) {
+      const fields = document.createElement("div");
+      fields.className = "action-dialog-fields";
+      config.fields.forEach(function (field) {
+        const label = document.createElement("label");
+        label.className = "form-field";
+        const labelText = document.createElement("span");
+        labelText.textContent = field.label;
+        const input = field.options
+          ? document.createElement("select")
+          : document.createElement("input");
+        input.name = field.name;
+        input.required = true;
+        if (field.options) {
+          field.options.forEach(function (optionText) {
+            const option = document.createElement("option");
+            option.textContent = optionText;
+            input.appendChild(option);
+          });
+        } else {
+          input.type = field.type || "text";
+          input.placeholder = field.placeholder || "";
+          if (field.min) input.min = field.min;
+          if (field.max) input.max = field.max;
+        }
+        label.append(labelText, input);
+        fields.appendChild(label);
+      });
+      actionDialogContent.appendChild(fields);
+    }
+    actionDialog.showModal();
+  }
+
+  function closeActionDialog() {
+    actionDialog.close();
+  }
+
+  document.getElementById("action-dialog-close").addEventListener("click", closeActionDialog);
+  document.getElementById("action-dialog-cancel").addEventListener("click", closeActionDialog);
+  actionDialog.addEventListener("click", function (event) {
+    if (event.target === actionDialog) closeActionDialog();
+  });
+  document.getElementById("action-dialog-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    closeActionDialog();
+    showToast(actionSuccessMessage);
+  });
+
+  let messageRecipient = null;
+  let messageTrigger = null;
+  const messageDialog = document.getElementById("message-dialog");
+  const messageOptions = document.getElementById("message-options");
+
+  function openMessageDialog(friend, trigger) {
+    messageRecipient = friend;
+    messageTrigger = trigger;
+    const firstName = friend.name.split(" ")[0];
+    const isSayHi = friend.active;
+    const messages = isSayHi
+      ? [
+          "Hey " + firstName + "! Great to see you at the gym.",
+          "Want to team up for a set?",
+          "Good work today — keep it up!"
+        ]
+      : [
+          "Hey " + firstName + ", ready for today’s workout?",
+          "Want to get a session in together?",
+          "One more workout this week — you’ve got this!"
+        ];
+    document.getElementById("message-dialog-kicker").textContent = isSayHi ? "Say hi" : "Send a workout nudge";
+    document.getElementById("message-dialog-title").textContent = "Message " + friend.name;
+    messageOptions.replaceChildren();
+    messages.forEach(function (message, index) {
+      const label = document.createElement("label");
+      label.className = "message-option";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "quick-message";
+      radio.value = message;
+      radio.checked = index === 0;
+      const text = document.createElement("span");
+      text.textContent = message;
+      label.append(radio, text);
+      messageOptions.appendChild(label);
+    });
+    messageDialog.showModal();
+  }
+
+  function closeMessageDialog() {
+    messageDialog.close();
+  }
+
+  document.getElementById("message-dialog-close").addEventListener("click", closeMessageDialog);
+  document.getElementById("message-dialog-cancel").addEventListener("click", closeMessageDialog);
+  messageDialog.addEventListener("click", function (event) {
+    if (event.target === messageDialog) closeMessageDialog();
+  });
+  document.getElementById("message-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const selected = messageOptions.querySelector("input[name=\"quick-message\"]:checked");
+    if (!selected || !messageRecipient) return;
+    const recipientName = messageRecipient.name.split(" ")[0];
+    const messageSent = messageRecipient.active
+      ? "Message sent to " + recipientName + ": “" + selected.value + "”"
+      : "Nudge sent to " + recipientName + ": “" + selected.value + "”";
+    if (messageTrigger) {
+      const sentButton = messageTrigger;
+      const originalLabel = messageRecipient.active ? "Say hi" : "Nudge";
+      sentButton.textContent = "Sent ✓";
+      sentButton.classList.add("is-sent");
+      sentButton.disabled = true;
+      window.setTimeout(function () {
+        sentButton.textContent = originalLabel;
+        sentButton.classList.remove("is-sent");
+        sentButton.disabled = false;
+      }, 2600);
+    }
+    closeMessageDialog();
+    showToast(messageSent);
+  });
+
+  function clearWorkoutSaveMessage() {
+    document.getElementById("workout-save-message").textContent = "";
+  }
+
+  document.querySelectorAll(".duration-preset").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const duration = document.getElementById("workout-duration");
+      duration.value = button.dataset.duration;
+      document.querySelectorAll(".duration-preset").forEach(function (preset) {
+        preset.classList.toggle("is-active", preset === button);
+      });
+      clearWorkoutSaveMessage();
+    });
+  });
+
+  document.getElementById("workout-duration").addEventListener("input", function () {
+    document.querySelectorAll(".duration-preset").forEach(function (preset) {
+      preset.classList.toggle("is-active", preset.dataset.duration === document.getElementById("workout-duration").value);
+    });
+    clearWorkoutSaveMessage();
+  });
+
   document.getElementById("checkin-button").addEventListener("click", function () {
     isCheckedIn = !isCheckedIn;
     storage.set("gymbro-checked-in", isCheckedIn);
@@ -336,6 +593,21 @@
   });
   gymSelect.addEventListener("change", renderGym);
   document.getElementById("friend-search").addEventListener("input", renderFriends);
+  document.getElementById("message-compose").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const input = document.getElementById("direct-message-input");
+    const text = input.value.trim();
+    if (!text) return;
+    if (!directMessages[activeConversationId]) directMessages[activeConversationId] = [];
+    const now = new Date();
+    const time = now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    directMessages[activeConversationId].push({ from: "you", text: text, time: time });
+    storage.set("gymbro-direct-messages", directMessages);
+    input.value = "";
+    renderDirectMessages();
+    const friend = FRIENDS.find(function (entry) { return entry.id === activeConversationId; });
+    showToast("Message sent to " + friend.name.split(" ")[0] + ".");
+  });
   document.getElementById("workout-form").addEventListener("submit", function (event) {
     event.preventDefault();
     const name = document.getElementById("workout-name").value.trim();
@@ -351,6 +623,10 @@
     storage.set("gymbro-workouts", workouts);
     event.target.reset();
     document.getElementById("workout-date").value = new Date().toISOString().slice(0, 10);
+    document.querySelectorAll(".duration-preset").forEach(function (preset) {
+      preset.classList.remove("is-active");
+    });
+    document.getElementById("workout-save-message").textContent = "Workout saved successfully.";
     renderWorkouts();
     renderComparison();
     showToast("Workout saved to your training log.");
@@ -371,12 +647,43 @@
   document.getElementById("marketplace-search").addEventListener("input", renderMarketplace);
   document.getElementById("marketplace-category").addEventListener("change", renderMarketplace);
   document.getElementById("sell-equipment-button").addEventListener("click", function () {
-    showToast("Selling equipment is simulated here. A real app would handle listings and messages.");
+    openActionDialog({
+      kicker: "Sell gym equipment",
+      title: "Create a local listing",
+      confirmText: "Create listing",
+      fields: [
+        { name: "item", label: "Equipment name", placeholder: "e.g. Adjustable dumbbells" },
+        { name: "category", label: "Category", options: ["Strength", "Cardio", "Accessories", "Recovery"] },
+        { name: "price", label: "Asking price ($)", type: "number", min: "1", max: "10000", placeholder: "85" }
+      ],
+      successMessage: "Equipment listing created in this local prototype."
+    });
   });
   document.getElementById("sell-clothing-button").addEventListener("click", function () {
-    showToast("Selling clothing and footwear is simulated here. A real app would handle listings and messages.");
+    openActionDialog({
+      kicker: "Sell clothing or footwear",
+      title: "Create a clothing listing",
+      confirmText: "Create listing",
+      fields: [
+        { name: "item", label: "Item name", placeholder: "e.g. Running shoes" },
+        { name: "condition", label: "Condition", options: ["Like new", "Good", "Gently used"] },
+        { name: "price", label: "Asking price ($)", type: "number", min: "1", max: "10000", placeholder: "40" }
+      ],
+      successMessage: "Clothing or footwear listing created in this local prototype."
+    });
   });
-  document.getElementById("add-friend-button").addEventListener("click", function () { showToast("Friend invites will be available in the full app."); });
+  document.getElementById("add-friend-button").addEventListener("click", function () {
+    openActionDialog({
+      kicker: "Friends",
+      title: "Add a gym friend",
+      confirmText: "Send invite",
+      fields: [
+        { name: "friend-name", label: "Friend's name", placeholder: "e.g. Jordan Blake" },
+        { name: "friend-gym", label: "Gym", options: ["GymBro Downtown", "GymBro Northside", "GymBro Harbour"] }
+      ],
+      successMessage: "Friend invite sent in this local prototype."
+    });
+  });
   document.getElementById("profile-button").addEventListener("click", function () { showToast("Profile settings are coming soon."); });
   document.getElementById("sponsor-button").addEventListener("click", function () { showToast("Sponsored recommendations will open here."); });
   mobileNav.addEventListener("change", function () {
@@ -387,6 +694,7 @@
   renderGym();
   renderCheckin();
   renderFriends();
+  renderDirectMessages();
   document.getElementById("workout-date").value = new Date().toISOString().slice(0, 10);
   renderWorkouts();
   document.getElementById("calorie-date").value = new Date().toISOString().slice(0, 10);

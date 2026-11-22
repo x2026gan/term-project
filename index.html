@@ -83,7 +83,17 @@
           </div>
           <div class="meter"><span id="occupancy-meter"></span></div>
           <div class="meter-labels"><span>Quiet</span><span>Busy</span><span>Peak</span></div>
-          <div class="best-time"><span class="spark-icon">✦</span><span><strong>Best time today</strong><br><span id="best-time">2:00–4:00 PM</span> is usually quieter.</span></div>
+          <div class="session-vibe" aria-label="Session vibe">
+            <div>
+              <span>Current session vibe</span>
+              <strong id="current-vibe">Balanced strength and cardio</strong>
+            </div>
+            <div>
+              <span>Peak-hour mix</span>
+              <strong id="peak-vibe">Heavy strength sessions</strong>
+            </div>
+          </div>
+          <div class="best-time"><span class="spark-icon">✦</span><span><strong>Best time to go for low wait times</strong><br><span id="best-time">2:00–4:00 PM</span> · <span id="wait-detail">Lower strength-floor wait</span>.</span></div>
         </article>
 
         <article class="card checkin-card">
@@ -163,11 +173,21 @@
               <input id="workout-duration" name="duration" type="number" min="1" max="600" placeholder="45" required>
             </label>
           </div>
+          <div class="duration-presets" aria-label="Quick workout durations">
+            <span>Quick add</span>
+            <div class="duration-preset-buttons">
+              <button type="button" class="duration-preset" data-duration="15">15 min</button>
+              <button type="button" class="duration-preset" data-duration="30">30 min</button>
+              <button type="button" class="duration-preset" data-duration="45">45 min</button>
+              <button type="button" class="duration-preset" data-duration="60">60 min</button>
+            </div>
+          </div>
           <label class="form-field">
             <span>Date</span>
             <input id="workout-date" name="date" type="date" required>
           </label>
           <button class="button full-width" type="submit">Save workout</button>
+          <p class="workout-save-message" id="workout-save-message" role="status" aria-live="polite"></p>
         </form>
 
         <article class="card workout-summary">
@@ -238,7 +258,7 @@
             <div class="calorie-meter" role="progressbar" aria-label="Calories logged today" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0">
               <span id="calorie-meter"></span>
             </div>
-            <div class="meter-labels"><span>0 kcal</span><span>2,000 kcal goal</span></div>
+            <div class="meter-labels"><span id="calorie-progress-label">0 of 2,000 kcal</span><span>2,000 kcal goal</span></div>
             <p class="muted calorie-note" id="calorie-note">Start with your first meal or snack.</p>
           </article>
         </div>
@@ -348,6 +368,26 @@
       </div>
       <div class="friends-list" id="friends-list"></div>
       <p class="empty" id="friend-empty" hidden>No friends match that search.</p>
+      <section class="direct-messages card" aria-labelledby="direct-messages-title">
+        <div class="direct-messages-heading">
+          <div>
+            <p class="card-kicker">Local prototype chat</p>
+            <h2 id="direct-messages-title">Direct messages</h2>
+          </div>
+        </div>
+        <div class="direct-messages-layout">
+          <div class="conversation-list" id="conversation-list" aria-label="Friend conversations"></div>
+          <div class="conversation-panel">
+            <div class="conversation-header" id="conversation-header"></div>
+            <div class="message-thread" id="message-thread" role="log" aria-live="polite"></div>
+            <form class="message-compose" id="message-compose">
+              <label class="visually-hidden" for="direct-message-input">Message</label>
+              <input id="direct-message-input" type="text" maxlength="300" placeholder="Write a message…" autocomplete="off" required>
+              <button class="button" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section id="about" data-view hidden>
@@ -371,6 +411,38 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="action-dialog" id="action-dialog" aria-labelledby="action-dialog-title">
+    <form class="action-dialog-card" id="action-dialog-form">
+      <div class="action-dialog-heading">
+        <div>
+          <p class="card-kicker" id="action-dialog-kicker">GymBro marketplace</p>
+          <h2 id="action-dialog-title">Listing details</h2>
+        </div>
+        <button class="dialog-close" id="action-dialog-close" type="button" aria-label="Close pop-up">×</button>
+      </div>
+      <div class="action-dialog-content" id="action-dialog-content"></div>
+      <div class="action-dialog-actions">
+        <button class="button secondary" id="action-dialog-cancel" type="button">Close</button>
+        <button class="button" id="action-dialog-confirm" type="submit">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="message-dialog" id="message-dialog" aria-labelledby="message-dialog-title">
+    <form class="message-dialog-card" id="message-form" method="dialog">
+      <div class="message-dialog-heading">
+        <div>
+          <p class="card-kicker" id="message-dialog-kicker">Send a quick message</p>
+          <h2 id="message-dialog-title">Choose a message</h2>
+        </div>
+        <button class="dialog-close" id="message-dialog-close" type="button" aria-label="Close message box">×</button>
+      </div>
+      <div class="message-options" id="message-options"></div>
+      <div class="message-dialog-actions">
+        <button class="button secondary" id="message-dialog-cancel" type="button">Cancel</button>
+        <button class="button" id="message-dialog-send" type="submit">Send message</button>
+      </div>
+    </form>
+  </dialog>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
