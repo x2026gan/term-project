@@ -104,12 +104,13 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
-|Real Logins | So users can use it|probably not that hard |
-|Real Database |So it's accurate |Not that hard, data already exists |
-| | | |
-
+|Real Logins | So users can use it|probably not that hard, maybe expensive|
+|Real Database |So it's accurate |Not that hard, data already exists, maybe expensive |
+|Security |So users data doesn't get leaked |not that hard unless Mythos wants to |
+|Backups |Make sure data is stored |Fairly simple |
+|Gym Partnerships |So users can actually use it |not expensive, but potentially difficult |
 ## Reflection (fill in at the end)
 
-1. What surprised you most about building software with AI?
-2. Which parts were easy, and which were hard? Why do you think that is?
-3. If a competitor had the same AI tool, how long would it take them to copy your site?
+1. What surprised you most about building software with AI? How quickly it was able to do exactly what I wanted and make it look cool
+2. Which parts were easy, and which were hard? Why do you think that is? Building the website is easy, writing the business case was hard because I had to google real life stuff + look back at course info
+3. If a competitor had the same AI tool, how long would it take them to copy your site? I had to slow myself down to not have it done in one day, so probably a day. 
