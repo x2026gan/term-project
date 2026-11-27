@@ -257,6 +257,25 @@ h2 { letter-spacing: -.025em; }
 .calorie-amount { color: var(--green); font-size: .8rem; font-weight: 800; white-space: nowrap; }
 .remove-calorie { width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 50%; color: var(--muted); background: transparent; font-size: 1.3rem; line-height: 1; cursor: pointer; }
 .remove-calorie:hover { color: var(--coral); background: #2a1c19; }
+.weight-section { margin-top: 52px; }
+.weight-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+.weight-form { display: grid; align-content: start; gap: 18px; }
+.weight-summary { display: grid; align-content: start; gap: 20px; }
+.weight-summary h2 { margin: 0; font-size: 1.65rem; }
+.weight-summary > div > .muted { margin: 5px 0 0; }
+.weight-goal-form { display: grid; gap: 12px; }
+.weight-goal-status { min-height: 18px; margin: -5px 0 0; color: #72b889; font-size: .75rem; font-weight: 700; }
+.weight-goal-progress { margin: 0; }
+.weight-history { margin-top: 28px; }
+.weight-history h3 { margin: 0 0 12px; font-size: .95rem; }
+.weight-list { display: grid; gap: 10px; }
+.weight-item { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.weight-details { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.weight-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.weight-details span { color: var(--muted); font-size: .72rem; }
+.weight-entry-value { color: var(--green); font-size: .8rem; font-weight: 800; white-space: nowrap; }
+.remove-weight { width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 50%; color: var(--muted); background: transparent; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.remove-weight:hover { color: var(--coral); background: #2a1c19; }
 .about-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
 #about { padding: 36px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(90deg, rgba(17, 21, 18, .96) 0%, rgba(17, 21, 18, .82) 52%, rgba(17, 21, 18, .35) 100%), url("assets/treadmill.webp") right center / cover no-repeat; box-shadow: var(--shadow); }
 .about-points { display: grid; gap: 14px; }
@@ -283,7 +302,7 @@ h2 { letter-spacing: -.025em; }
   .weights-visual { width: min(220px, 58vw); }
   .training-feature, .training-video { min-height: 250px; height: 250px; }
   .training-overlay { right: 22px; left: 22px; }
-  .dashboard-grid, .workout-grid, .calorie-grid, .about-layout, .compare-summary { grid-template-columns: 1fr; gap: 14px; } .friends-row, .friends-list, .compare-friends, .marketplace-list { grid-template-columns: 1fr; }
+  .dashboard-grid, .workout-grid, .calorie-grid, .weight-grid, .about-layout, .compare-summary { grid-template-columns: 1fr; gap: 14px; } .friends-row, .friends-list, .compare-friends, .marketplace-list { grid-template-columns: 1fr; }
   .card { padding: 22px; }
   .friends-hero { min-height: 300px; padding: 24px 22px; }
   .section-block, .sponsor-card, .marketplace-clothing { margin-top: 34px; } .sponsor-card, .marketplace-clothing { align-items: start; flex-wrap: wrap; } .sponsor-card .button, .marketplace-clothing .button { margin-left: 0; }

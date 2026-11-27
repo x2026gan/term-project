@@ -213,6 +213,60 @@
         <p class="empty" id="workout-empty" hidden>No workouts logged yet. Add your first session above.</p>
       </section>
 
+      <section class="section-block weight-section" aria-labelledby="weight-title">
+        <div class="section-heading">
+          <div>
+            <p class="card-kicker">Your progress</p>
+            <h2 id="weight-title">Weight tracking</h2>
+          </div>
+          <span class="muted">Saved in this browser</span>
+        </div>
+        <div class="weight-grid">
+          <form class="card weight-form" id="weight-form">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Add a weigh-in</p>
+                <h2>Log your weight</h2>
+              </div>
+              <span class="status-icon">+</span>
+            </div>
+            <div class="form-row">
+              <label class="form-field">
+                <span>Weight (lb)</span>
+                <input id="weight-amount" name="weight" type="number" min="1" max="1000" step="0.1" placeholder="150" required>
+              </label>
+              <label class="form-field">
+                <span>Date</span>
+                <input id="weight-date" name="date" type="date" required>
+              </label>
+            </div>
+            <button class="button full-width" type="submit">Save weigh-in</button>
+          </form>
+
+          <article class="card weight-summary">
+            <div>
+              <p class="card-kicker">Your latest</p>
+              <h2><span id="weight-current">Not logged</span></h2>
+              <p class="muted" id="weight-current-date">Add a weigh-in to start your log.</p>
+            </div>
+            <form class="weight-goal-form" id="weight-goal-form">
+              <label class="form-field" for="goal-weight">
+                <span>Goal weight (lb)</span>
+                <input id="goal-weight" name="goalWeight" type="number" min="1" max="1000" step="0.1" placeholder="Set a goal" aria-describedby="weight-goal-status">
+              </label>
+              <button class="button secondary full-width" type="submit">Save goal weight</button>
+              <p class="weight-goal-status" id="weight-goal-status" role="status" aria-live="polite"></p>
+            </form>
+            <p class="muted weight-goal-progress" id="weight-goal-progress">Goal weight is optional.</p>
+          </article>
+        </div>
+        <div class="weight-history">
+          <h3>Weigh-in history</h3>
+          <div class="weight-list" id="weight-list"></div>
+          <p class="empty" id="weight-empty">No weigh-ins yet. Add your first entry above.</p>
+        </div>
+      </section>
+
       <section class="section-block calorie-section" aria-labelledby="calorie-title">
         <div class="section-heading">
           <div>

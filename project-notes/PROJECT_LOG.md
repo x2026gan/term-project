@@ -111,6 +111,15 @@ Copy this block for each session.
 - **What broke, and if/how we fixed it:** No code or browser issues encountered.
 - **Committed?** no — commit message:
 
+### Session — 2026-11-27 — driver: Copilot
+
+- **Goal for this session:** Add weight tracking and a goal weight to the workouts page.
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. “on the workouts page add a section for people to add and keep track of their weight, include a "goal weight" option”
+- **What worked:** Added a local browser weigh-in history, editable optional goal weight, latest-weight summary, and delete controls.
+- **What broke, and if/how we fixed it:** Nothing encountered during implementation.
+- **Committed?** no — commit message:
+
 ### Session — [date] — driver: [first name]
 
 - **Goal for this session:**
@@ -135,6 +144,7 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
+| Weight entries and goal weight are stored only in this browser | A real version would need private, account-backed storage and clear handling of sensitive health-related data across devices. | Medium to high: secure account, database, privacy review, and data controls. |
 | | | |
 
 ## Reflection (fill in at the end)

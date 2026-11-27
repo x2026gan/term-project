@@ -19,6 +19,8 @@
   const selectedGymId = storage.get("gymbro-gym", "downtown");
   let workouts = storage.get("gymbro-workouts", WORKOUTS);
   let calorieEntries = storage.get("gymbro-calorie-entries", CALORIE_ENTRIES);
+  let weightEntries = storage.get("gymbro-weight-entries", []);
+  let goalWeight = storage.get("gymbro-goal-weight", null);
   let directMessages = storage.get("gymbro-direct-messages", DIRECT_MESSAGES);
   let activeConversationId = 1;
   const gymSelect = document.getElementById("gym-select");
@@ -364,6 +366,52 @@
     document.getElementById("calorie-empty").hidden = sorted.length > 0;
   }
 
+  function renderWeights() {
+    const sorted = weightEntries.slice().sort(function (a, b) { return b.date.localeCompare(a.date) || b.id - a.id; });
+    const latest = sorted[0];
+    document.getElementById("weight-current").textContent = latest ? Number(latest.weight).toLocaleString(undefined, { maximumFractionDigits: 1 }) + " lb" : "Not logged";
+    document.getElementById("weight-current-date").textContent = latest
+      ? "Latest weigh-in · " + formatWorkoutDate(latest.date)
+      : "Add a weigh-in to start your log.";
+    document.getElementById("goal-weight").value = goalWeight === null ? "" : goalWeight;
+    document.getElementById("weight-goal-progress").textContent = !goalWeight
+      ? "Goal weight is optional."
+      : latest
+        ? Number(latest.weight) === Number(goalWeight)
+          ? "Your latest weigh-in matches your goal."
+          : Math.abs(Number(latest.weight) - Number(goalWeight)).toLocaleString(undefined, { maximumFractionDigits: 1 }) + " lb from your goal."
+        : "Add a weigh-in to compare it with your goal.";
+
+    const list = document.getElementById("weight-list");
+    list.replaceChildren.apply(list, sorted.map(function (entry) {
+      const item = document.createElement("article");
+      item.className = "weight-item";
+      const details = document.createElement("div");
+      details.className = "weight-details";
+      const label = document.createElement("strong");
+      label.textContent = "Weigh-in";
+      const date = document.createElement("span");
+      date.textContent = formatWorkoutDate(entry.date);
+      details.append(label, date);
+      const amount = document.createElement("span");
+      amount.className = "weight-entry-value";
+      amount.textContent = Number(entry.weight).toLocaleString(undefined, { maximumFractionDigits: 1 }) + " lb";
+      const remove = document.createElement("button");
+      remove.className = "remove-weight";
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Delete weigh-in from " + formatWorkoutDate(entry.date));
+      remove.textContent = "×";
+      remove.addEventListener("click", function () {
+        weightEntries = weightEntries.filter(function (savedEntry) { return savedEntry.id !== entry.id; });
+        storage.set("gymbro-weight-entries", weightEntries);
+        renderWeights();
+      });
+      item.append(details, amount, remove);
+      return item;
+    }));
+    document.getElementById("weight-empty").hidden = sorted.length > 0;
+  }
+
   function renderComparison() {
     const friendStats = FRIEND_WORKOUTS.map(function (entry) {
       return Object.assign({}, entry, { friend: FRIENDS.find(function (friend) { return friend.id === entry.friendId; }) });
@@ -644,6 +692,37 @@
     renderCalories();
     showToast("Calorie entry saved to your daily log.");
   });
+  document.getElementById("weight-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const weight = Number(document.getElementById("weight-amount").value);
+    const date = document.getElementById("weight-date").value;
+    if (!Number.isFinite(weight) || weight < 1 || weight > 1000 || !date) return;
+    weightEntries.push({ id: Date.now(), weight: weight, date: date });
+    storage.set("gymbro-weight-entries", weightEntries);
+    event.target.reset();
+    document.getElementById("weight-date").value = new Date().toISOString().slice(0, 10);
+    renderWeights();
+    showToast("Weigh-in saved to your local log.");
+  });
+  document.getElementById("weight-goal-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const input = document.getElementById("goal-weight");
+    const status = document.getElementById("weight-goal-status");
+    const value = input.value.trim();
+    if (!value) {
+      goalWeight = null;
+      storage.set("gymbro-goal-weight", goalWeight);
+      status.textContent = "Goal weight cleared.";
+      renderWeights();
+      return;
+    }
+    const weight = Number(value);
+    if (!Number.isFinite(weight) || weight < 1 || weight > 1000) return;
+    goalWeight = weight;
+    storage.set("gymbro-goal-weight", goalWeight);
+    status.textContent = "Goal weight saved.";
+    renderWeights();
+  });
   document.getElementById("marketplace-search").addEventListener("input", renderMarketplace);
   document.getElementById("marketplace-category").addEventListener("change", renderMarketplace);
   document.getElementById("sell-equipment-button").addEventListener("click", function () {
@@ -699,6 +778,8 @@
   renderWorkouts();
   document.getElementById("calorie-date").value = new Date().toISOString().slice(0, 10);
   renderCalories();
+  document.getElementById("weight-date").value = new Date().toISOString().slice(0, 10);
+  renderWeights();
   renderMarketplace();
   renderComparison();
   showView();
