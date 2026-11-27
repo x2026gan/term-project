@@ -1,39 +1,39 @@
 # Business case
-
-Your prototype shows *what* the product looks like. This document explains *why* it could become a business. Answer in your own words and refer to course concepts by name. See the term project brief on Moodle for length and grading.
-
-## 1. The idea
-
-- **Customer:** Who exactly is it for?
-- **Problem:** What problem do they have today, and how do they solve it now?
-- **Solution:** What does your product do differently or better?
-- **Revenue:** How does the company make money?
-
-## 2. Where IT creates value
-
-Which parts of the value chain does your product change, and how? Which course concepts apply (e.g. scale, distribution channels, differentiation, data, switching costs)?
-
-## 3. Network effects
-
-Does your product get more valuable as more people use it?
-
-- Is it a **one-sided** or **two-sided** market? Who are the sides?
-- Where does the extra value come from as the network grows?
-- How would you solve the "empty network" problem at launch?
-- Point to the part of your prototype that shows this.
-
-## 4. Can it be copied? (the moat question)
-
-Anyone in this class could rebuild your website in a weekend with the same AI tool. So the code is **not** your competitive advantage.
-
-- What about your business is **valuable, rare, hard to imitate and well-organized** (VRIN)?
-- What would a competitor with a bigger budget need to copy you, and how long would it take?
-- Which of your advantages get *stronger* over time (data, network, brand, switching costs)?
-
-## 5. Cloud and operations
-
-What would it take to run this for real? Which parts would you buy as cloud services (SaaS, PaaS, IaaS), and what are the risks of relying on them?
-
-## 6. Risks and ethics
-
-What could go wrong — for your customers, their data, or society? What would you do about it?
+1. The idea
+Going to the gym is something that almost everybody can do. But going to the gym poses some challenges for some people. Whether you’re somebody who is shy, somebody who does not like other people, someone who prefers to work out alone, or somebody who is just curious. GymBro has your needs covered. GymBro tells users the active amount of people currently in your local/university gym, allowing you to pick the best time for you. The way it tracks this is simple, whenever you arrive at the gym, you scan your card, and you scan your card again on the way out. GymBro keeps track of these scans, and gives users a real time accurate number- not just an estimate. GymBro does more than just that however, it is fully integrated for all of gym users needs. It allows you to track your workouts, your calories, allows you to add friends and prompt them when they haven’t been to the gym in a few days, as well as compare your workout stats with theirs, to increase friendly competition. GymBro puts all your workout needs in one place.
+2. Where IT creates value
+GymBro creates value in two main parts of a gym's business: daily operations and customer service.
+First, in operations, gyms already track when members walk in and out using front-desk keycard or barcode scanners, but members never get to see those numbers. GymBro connects those card scans to a live dashboard so members can see the exact headcount, the current vibe of the gym, and the best times to visit. This helps members make better decisions and avoid waiting around for machines. For the gym, it spreads crowds out during busy hours without needing to buy extra equipment or renovate to make it a bigger building (like the Saputo centre). Second, in customer service, GymBro replaces messy group texts with a simple "I'm at the gym" status button and an easy place to log workouts, weight, and calories. When people can check crowd levels, track their fitness progress, and see when their friends are working out all in one app, they are much more likely to stick with their routine and keep paying for their gym membership.
+3. Network effects
+GymBro has same-side, local network effects among people who go to the same gym, and a two-sided network effect in its used gear and clothing marketplace. For the main workout and status features, it is one-sided, just members at the same local gym. For the Marketplace and Fit Swap sections, it is two- sided, connecting local members who want to sell used gym gear or clothes with members who want to buy them.
+Why it gets better as more people join: Every time another friend joins and turns on their "I'm at the gym" status, you have a better chance of spotting people you know on the strength floor or cardio area, comparing weekly workout minutes on the Compare tab, and sending each other nudges. In the Marketplace, more members at your gym means more used dumbbells, mats, and shoes to pick from without paying for shipping.
+The cold start problem: Because GymBro is built around one gym at a time instead of the whole internet, we solve the problem by launching one gym at a time with the gym owner's help. Even if none of your friends have joined yet on day one, the live crowd counter and the personal workout and calorie trackers are still useful by yourself until your friends sign up.
+Layout/How it’s shown: The Dashboard shows the live crowd count right next to "Friends at the gym," the Compare page stacks your weekly minutes against your friends, and the Marketplace shows local items for sale.
+4. Can it be copied?
+Because anyone in this class could rebuild a website that looks like GymBro in one weekend using AI tools, the website itself is not what protects from copycats. Instead, the real advantage has to come from gym partnerships, local data, and friend groups. Looking at three main parts of our business using the VRIN test shows what is actually hard to copy:
+• Direct Connections to Gym Card Scanners:
+o Valuable: Yes, because real card-scan counts are way more accurate than people guessing how busy a gym is (there are apps out there that currently show how many people are at a gym, but it’s a guess, not exact.)
+o Rare: Fairly rare, because local gyms use different front-desk check-in systems that take time to connect to.
+o Hard to imitate: Somewhat hard to copy fast, because someone has to pitch each gym
+owner, get approval, and hook up their scanner software.
+o Non-substitutable: Competitors could use phone location data or Google's "Popular Times" instead, though those are much less accurate.
+• Crowd and Workout Data:
+o Valuable: Yes, because tracking check-ins alongside workout types lets us predict when specific areas (like the strength floor vs. cardio machines) will get crowded.
+o Rare: Yes, once we collect months of check-in data from a gym.
+o Hard to imitate: Very hard to copy without having been inside that gym collecting data for months.
+o Non-substitutable: Hard to replace with standard fitness apps that do not know how full a specific building is.
+• Local Friend Groups and Saved Workout Logs:
+o Valuable: Yes, because users save all their past workouts, weigh-ins, streaks, and friend chats in one spot.
+o Rare: Unique to each friend group.
+o Hard to imitate: Hard for a rival app to steal once a whole group of friends is already using GymBro to meet up and compare minutes.
+o Non-substitutable: Hard to replace unless an entire friend group decides to switch apps at the exact same time.
+What a rich competitor would need: A big company with a huge budget (like Strava or Mindbody) would need about months to years of sales work to sign deals with local gyms and connect to their check-in systems, plus local marketing to win over college or neighbourhood friend groups. Still, if the software company a gym already uses for billing adds a crowd meter and friend check-in button to their own app, that would be a big threat to GymBro. The advantages that grow stronger over time are our saved crowd-prediction data and friend groups that do not want to leave their workout history behind.
+6. Cloud and operations
+Right now, the prototype only saves data inside one browser, so running GymBro as a real business across multiple gyms would require several cloud services:
+• SaaS (Software as a Service): We would use a login service like Auth0 or Clerk so members can create real accounts and keep their weight, calorie, and chat data private. We would also use Stripe to handle sponsor billing and safe payments for Marketplace gear.
+• PaaS (Platform as a Service): We would host the website on a platform like Render and use a cloud database like Google so workouts, friend lists, messages, and Marketplace items save across phones and computers and update in real time.
+• IaaS (Infrastructure as a Service): We would rent small cloud servers (like AWS) to securely receive live check-in and check-out numbers from each gym's front-desk scanner.
+What happens if a provider goes down or raises prices: Depending on one cloud host or database is risky because if their servers crash, our live crowd counter and friend chat stop working, or they could hike up our monthly bill. To protect against this, GymBro would build our backend code so it can easily move to a different host if prices jump, save a backup copy of the latest crowd count so the Dashboard still loads during short outages, and run automatic daily backups of all user data (probably the most important part).
+6. Risks and ethics
+Because GymBro tracks when people are at a physical building and stores personal body stats, there are three clear risks we need to handle carefully. The first is stalking and unwanted tracking. Showing when someone is at a specific gym, and which room they are in, could let a creep or stalker track them in real life. How we fix it: Make "I'm at the gym" turned off by default so users have to turn it on each visit, only show status to approved friends (never to strangers), and let users hide which exact floor or studio they are in. The second is leaking private weight and calorie data. Weight logs, goal weights, and daily calories are sensitive health details that could embarrass users or harm them if leaked or sold to advertisers. How we fix it: Keep weight and calorie numbers completely private to the user (never shown on the Compare page or shared with sponsors), lock the database with encryption, and never target ads based on someone's weight.The third and final risk is scams or broken gear in the Marketplace. Buying used weights or exercise bikes from other users comes with the risk of getting scammed or buying
+unsafe, broken equipment. We would prevent this by only letting verified gym members post items for sale, encouraging buyers and sellers to meet safely in the gym lobby, and add a report button for bad listings.
