@@ -78,15 +78,15 @@ Copy this block for each session.
 - **What broke, and how we fixed it:** nothing
 - **Committed?** yes / no — commit message: yes- Session Six 
   
-### Session ?  — [Nov ?] — driver: [Abi]
+### Session 7  — [Nov 27] — driver: [Abi]
 
-- **Goal for this session:** 
+- **Goal for this session:** add weight thingy 
 - **Key prompts we gave Copilot** (paste the important ones): 
-  1.
+  1.on the workouts page add a section for people to add and keep track of their weight, include a "goal weight" option 
   2. 
-- **What worked:** 
-- **What broke, and how we fixed it:** 
-- **Committed?** yes / no — commit message: 
+- **What worked:** all of it
+- **What broke, and how we fixed it:** nothing
+- **Committed?** yes / no — commit message: yes- session seven
 ---
 
 ## Things that broke (running list)
