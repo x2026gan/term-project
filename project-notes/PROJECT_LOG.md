@@ -4,7 +4,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 **Team name: Abi Wilson
 **Startup name: GymBro
-**Live site link:**
+**Live site link: https://x2026gan.github.io/term-project/
 
 ---
 
@@ -203,7 +203,7 @@ Copy this block for each session.
 |---|---|---|---|
 |Nov 14 |Website Name |Asking to change name |asking to replace it everywhere|
 |Nov 14 |Gym Video |Asking for gym video |asking for ocean video |
-| | | |
+|Nov 27 |Making it live |Merging + syncing |
 | | | |
 
 ## What a real version would need
